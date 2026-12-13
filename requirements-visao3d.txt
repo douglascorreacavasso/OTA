@@ -4,3 +4,4 @@ Pillow>=10,<13
 scikit-image>=0.21,<0.27
 torch>=2.3
 transformers>=4.43,<5
+scipy>=1.10,<2
