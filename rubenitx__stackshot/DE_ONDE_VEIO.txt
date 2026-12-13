@@ -1,0 +1,4 @@
+Origem: https://github.com/rubenitx/stackshot
+Licença: MIT
+Baixado em: 17/11/2026 18:45 (zip do GitHub, sem executar nada)
+Free screenshot tool and screen recorder for Windows: floating thumbnails, quick editor, scrolling capture, text search with OCR, MP4 and GIF. Built with C#.
