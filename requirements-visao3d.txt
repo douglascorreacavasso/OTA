@@ -1,0 +1,6 @@
+numpy>=1.24,<3
+opencv-python>=4.8,<5
+Pillow>=10,<13
+scikit-image>=0.21,<0.27
+torch>=2.3
+transformers>=4.43,<5
