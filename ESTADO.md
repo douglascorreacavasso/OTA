@@ -11,6 +11,7 @@
 - **Relatórios:** `C:\Users\Douglas\Downloads\RELATORIOS_SAIDA_CLAUDE_douglas.cavasso` (pastas com a data e o nome do projeto).
 
 ### Histórico (mais novo em cima)
+- 13/12 (ChatGPT, rodada 2): cena3d.py acrescenta projeção XYZ calibrada, nuvem PLY, máscaras de fundo candidato/incerto, ângulo e dimensões aproximadas; 66.508 pontos reais em Motorcycle, regressão anterior executada sem falhas. Documentação: documentos/CENA_3D_V2.md. Monocular e integração desktop pendentes.
 - 13/12 (ChatGPT): módulo experimental ota/visao3d.py, profundidade estéreo e monocular opcional, separação de regiões, testes reais e documentação em documentos/VISAO_3D.md. Estéreo e ROI testados localmente; modelo monocular e integração ao aplicativo original ainda pendentes. Nenhum arquivo original removido.
 - 30/11 tarde (Claude): foco por camadas (ota/foco.py; ligado nas verdades e na revisão; leitor só com vídeo sobe) e orientação do doug: o foco do OTA é a tela; microfone/webcam só se já ligados, webcam vira programa próprio depois. 59 testes.
 - 30/11 (Claude): 8K mais leve (captura reduzida antes do BGR; gravador com menos quadros/s acima de 4K: CPU -51%, lacunas 44% -> 0%); bug do motion_px_tela no modo dev corrigido; reanálise acha botão pequeno em vídeo de 4K/8K; tipo 101 segue anotado. 55 testes. Backup: E:\BACKUPS_CLAUDE\OTA_30nov_8k.
