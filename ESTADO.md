@@ -11,6 +11,7 @@
 - **Relatórios:** `C:\Users\Douglas\Downloads\RELATORIOS_SAIDA_CLAUDE_douglas.cavasso` (pastas com a data e o nome do projeto).
 
 ### Histórico (mais novo em cima)
+- 13/12 (ChatGPT, rodada 5): fusao3d.py combina vistas métricas com poses conhecidas; teste real estéreo 10.094 → 11.380 voxels, 8.782 compartilhados; casos analíticos e regressões V1–V4 aprovados. Documentação: documentos/FUSAO_3D_V5.md. Estimação automática de pose, monocular e integração desktop pendentes.
 - 13/12 (ChatGPT, rodada 4): rastreio3d.py acrescenta IDs de regiões, associação espacial e velocidade; 16 associações em fotografia real com movimento digital controlado, testes analíticos e regressões V1–V3 aprovados. Vídeo real, monocular e integração desktop pendentes. Documentação: documentos/RASTREIO_3D_V4.md.
 - 13/12 (ChatGPT, rodada 3): planos3d.py detecta planos métricos robustos, valida amostra reservada e exporta máscaras; três planos reais (150.447 pixels), testes analíticos e regressões v1/v2 passaram. Documentação: documentos/PLANOS_3D_V3.md. Sem inferência monocular ou integração desktop homologada.
 - 13/12 (ChatGPT, rodada 2): cena3d.py acrescenta projeção XYZ calibrada, nuvem PLY, máscaras de fundo candidato/incerto, ângulo e dimensões aproximadas; 66.508 pontos reais em Motorcycle, regressão anterior executada sem falhas. Documentação: documentos/CENA_3D_V2.md. Monocular e integração desktop pendentes.
