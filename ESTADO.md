@@ -11,6 +11,7 @@
 - **Relatórios:** `C:\Users\Douglas\Downloads\RELATORIOS_SAIDA_CLAUDE_douglas.cavasso` (pastas com a data e o nome do projeto).
 
 ### Histórico (mais novo em cima)
+- 14/12 (ChatGPT, rodada 11): volume3d.py classifica evidência volumétrica de espaço livre, superfície, desconhecido e conflito; teste estéreo real acrescentou 2.925 voxels com evidência, teste analítico e dez regressões aprovados nos modos disponíveis. Ver documentos/VOLUME_3D_V11.md. Não é reconstrução sólida; integração desktop e modelos neurais pendentes.
 - 14/12 (ChatGPT, rodada 10): qualidade3d.py sinaliza profundidade inválida, bordas, baixa textura, brilho e discordância; teste real e casos controlados aprovados, regressões V1/V2 concluídas, demais não concluídas por limite de tempo. Não identifica vidro/espelho. Ver documentos/QUALIDADE_3D_V10.md.
 - 14/12 (ChatGPT, rodada 9): grafo3d.py gera relações espaciais conservadoras; teste estéreo real com 4 regiões e 17 relações, casos controlados e oito regressões aprovados. Documentação: documentos/GRAFO_3D_V9.md. Grafo persistente, inferência neural e integração desktop pendentes.
 - 14/12 (ChatGPT, rodada 8): memoria3d.py preserva mapas métricos entre sessões, bloqueia duplicatas e permite consulta por raio; retomada exata com par real de 11.380 voxels, 62 vizinhos com suporte duplo, sete regressões aprovadas. Documentação: documentos/MEMORIA_3D_V8.md. Reconhecimento automático de ambiente, modelos neurais e integração desktop pendentes.
