@@ -11,6 +11,7 @@
 - **Relatórios:** `C:\Users\Douglas\Downloads\RELATORIOS_SAIDA_CLAUDE_douglas.cavasso` (pastas com a data e o nome do projeto).
 
 ### Histórico (mais novo em cima)
+- 14/12 (ChatGPT, rodada 13): painel3d.py gera relatório offline com sete imagens reais, indicadores e relações; teste V13 e doze regressões passaram nos modos disponíveis. Documentação: documentos/PAINEL_3D_V13.md. Sem teste interativo do navegador; modelos neurais e integração desktop pendentes.
 - 14/12 (ChatGPT, rodada 12): pipeline3d.py unifica análise por quadro e operações explícitas de pose/mapa; teste estéreo real 66.012 vértices, 3 planos, 17 relações, 9.983 voxels de memória; onze regressões aprovadas nos modos disponíveis. Ver documentos/PIPELINE_3D_V12.md. Modelos neurais e integração ao executável original pendentes.
 - 14/12 (ChatGPT, rodada 11): volume3d.py classifica evidência volumétrica de espaço livre, superfície, desconhecido e conflito; teste estéreo real acrescentou 2.925 voxels com evidência, teste analítico e dez regressões aprovados nos modos disponíveis. Ver documentos/VOLUME_3D_V11.md. Não é reconstrução sólida; integração desktop e modelos neurais pendentes.
 - 14/12 (ChatGPT, rodada 10): qualidade3d.py sinaliza profundidade inválida, bordas, baixa textura, brilho e discordância; teste real e casos controlados aprovados, regressões V1/V2 concluídas, demais não concluídas por limite de tempo. Não identifica vidro/espelho. Ver documentos/QUALIDADE_3D_V10.md.
