@@ -11,6 +11,7 @@
 - **Relatórios:** `C:\Users\Douglas\Downloads\RELATORIOS_SAIDA_CLAUDE_douglas.cavasso` (pastas com a data e o nome do projeto).
 
 ### Histórico (mais novo em cima)
+- 14/12 (ChatGPT, rodada 7): semantica3d.py prepara reconhecimento semântico SegFormer opcional, associa rótulos a geometria e rejeita resultados incertos. Teste de geometria com rótulos artificiais em fotografia real e seis regressões V1–V6 aprovados. Inferência neural não executada; integração desktop pendente. Ver documentos/SEMANTICA_3D_V7.md.
 - 14/12 (ChatGPT, rodada 6): pose3d.py estima posição relativa de câmeras a partir de RGB-D calibrado, com rejeição e validação reservada. Par real estéreo: 580 correspondências; 0,561 px de reprojeção mediana; regressões V1–V5 aprovadas. Ver documentos/POSE_3D_V6.md para limitações da validação não independente. Monocular, semântica e integração desktop pendentes.
 - 13/12 (ChatGPT, rodada 5): fusao3d.py combina vistas métricas com poses conhecidas; teste real estéreo 10.094 → 11.380 voxels, 8.782 compartilhados; casos analíticos e regressões V1–V4 aprovados. Documentação: documentos/FUSAO_3D_V5.md. Estimação automática de pose, monocular e integração desktop pendentes.
 - 13/12 (ChatGPT, rodada 4): rastreio3d.py acrescenta IDs de regiões, associação espacial e velocidade; 16 associações em fotografia real com movimento digital controlado, testes analíticos e regressões V1–V3 aprovados. Vídeo real, monocular e integração desktop pendentes. Documentação: documentos/RASTREIO_3D_V4.md.
