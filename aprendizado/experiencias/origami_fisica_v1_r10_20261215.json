@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-15",
+  "round": "R10",
+  "execution": "Python local /tmp/origami_r10_aux.py, NumPy 2.3.5 OpenCV 4.13.0; actual executed isolated transcriptions from rechecked source blobs",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled fixture only, no neural weights updated",
+  "scope": "actual R10 V8 coordinates and energy residual used as seeds; analytic reference, synthetic projected boxes, scalar series and depth maps with planted faults; not actual renderer captures",
+  "sample": {
+    "positions": [
+      [
+        -3.867873763210222e-12,
+        -2.148818757339012e-12,
+        0.502038
+      ],
+      [
+        0.10000000000386788,
+        0,
+        0.502038
+      ],
+      [
+        0,
+        0.10000000000214883,
+        0.502038
+      ]
+    ],
+    "velocities": [
+      [
+        0.00014614715890600365,
+        0.00006629434636377146,
+        0.0038
+      ],
+      [
+        -0.00012809708133991893,
+        -0.000018050077566350666,
+        0.0038
+      ],
+      [
+        -0.000018050077566084704,
+        -0.000048244268797420785,
+        0.0038
+      ]
+    ],
+    "dt_s": 0.02,
+    "gravity_m_s2": [
+      0,
+      0,
+      -9.81
+    ],
+    "initial_z_m": 0.5,
+    "initial_vz_m_s": 0.2,
+    "energyDefect_J": 3.009469631709712e-12
+  },
+  "tool": "OTA",
+  "repo": "OTA",
+  "path": "ota/qualidade3d.py",
+  "blob": "18e2c95ff569f5304a7d42f51db8367ce424e4e9",
+  "helperBlob": "d11ef5f48809f786858db5e317e92ba3dec92a1b",
+  "routine": "assess",
+  "input": {
+    "shape": [
+      96,
+      96
+    ],
+    "rgb": 100,
+    "reference_m": 0.502038,
+    "fault_m": 0.65,
+    "fault_roi": [
+      28,
+      24,
+      52,
+      44
+    ]
+  },
+  "observed": {
+    "control_disagreement": 0,
+    "fault_disagreement": 480,
+    "fault_depth_edge": 176,
+    "usable_fraction": 0.9379340277777778
+  }
+}
