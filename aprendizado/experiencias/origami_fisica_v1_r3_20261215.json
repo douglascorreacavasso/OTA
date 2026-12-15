@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-15",
+  "round": "R3",
+  "source": "ORIGAMI Physics",
+  "execution": "Python 3 local container; NumPy 2.3.5; OpenCV 4.13.0; isolated routines transcribed from repository source previously retrieved; not application runtime",
+  "status": "assertions_passed",
+  "training": "labeled synthetic evidence; no neural weight update",
+  "limitations": "synthetic injected faults, not laboratory or physical captures",
+  "tool": "OTA",
+  "repository": "OTA",
+  "routine": "ota/qualidade3d.py::assess",
+  "input": {
+    "shape": [
+      80,
+      80
+    ],
+    "rgb": 100,
+    "reference_m": 0.8,
+    "fault_roi_xyxy": [
+      25,
+      30,
+      45,
+      46
+    ],
+    "fault_m": 1
+  },
+  "observed": {
+    "control_disagreement": 0,
+    "fault_disagreement": 320,
+    "fault_depth_edge": 144,
+    "usable_fraction": 0.938125
+  }
+}
