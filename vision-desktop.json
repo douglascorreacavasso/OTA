@@ -21,5 +21,21 @@
     "Cobertura 360": "vision_common.coverage",
     "Teste 4K/8K": "vision_common.hires",
     "Reconstrução orbital 360": "vision_common.orbit"
-  }
+  },
+  "native_tools": {
+    "Revisão de tela": "ota.screen_review",
+    "OCR": "ota.screen_ocr",
+    "Captura delimitada": "ota.screen_capture",
+    "Eventos de tela": "ota.screen_events",
+    "Memória digital": "ota.screen_timeline",
+    "Elementos de interface": "ota.ui_candidates",
+    "Aprendizagem UI": "ota.ui_learning",
+    "Classificação de materiais": "vision_common.material",
+    "Experiências verificadas": "vision_common.experience",
+    "Cobertura 360": "vision_common.coverage",
+    "Teste 4K/8K": "vision_common.hires",
+    "Reconstrução orbital 360": "vision_common.orbit",
+    "Cena 3D (ROI/estéreo)": "ota.cena3d"
+  },
+  "native_extra": []
 }
