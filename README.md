@@ -34,3 +34,6 @@ Bancada neural separada: `python -m tests.neural_smoke` baixa explicitamente pes
 
 ## Rodada 6 — memória de eventos digitais
 `python -m ota.screen_timeline quadro1.png quadro2.png quadro3.png --out linha.json --consent` processa 2–100 imagens locais em ordem explícita, faz OCR uma vez por quadro, armazena hashes SHA-256, dimensões e transições candidatas. Não grava pixels, relógio fictício ou intenção do operador. Texto exportado pode ser sensível; use somente material autorizado. Não é memória neural nem reconhecimento universal de ações.
+
+## Rodada 7 — candidatos de elementos de interface
+`python -m ota.ui_candidates captura.png --out elementos.json --language por+eng --consent` reconhece contornos retangulares visíveis, deduplica bordas próximas, associa palavras OCR e cria hierarquia de inclusão geométrica. Não identifica botões ou ações comprovadas; papel e interatividade permanecem desconhecidos. 50 variações sintéticas, hierarquia e OCR real renderizado. Interfaces sem bordas, ícones e controles não retangulares continuam pendentes.
