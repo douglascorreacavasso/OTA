@@ -10,4 +10,4 @@ jobs:
           python-version: '3.11'
       - run: pip install numpy opencv-python-headless
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
-      - run: python -m unittest tests.test_screen_review tests.test_screen_ocr tests.test_screen_capture tests.test_screen_events tests.test_screen_timeline tests.test_ui_candidates tests.test_ui_learning -v
+      - run: python -m unittest tests.test_screen_review tests.test_screen_ocr tests.test_screen_capture tests.test_screen_events tests.test_screen_timeline tests.test_ui_candidates tests.test_ui_learning tests.test_ui_learning_integration -v

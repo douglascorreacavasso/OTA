@@ -23,7 +23,7 @@ def read_examples(path):
     path=Path(path).resolve()
     rows=json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(rows,list) or not 8<=len(rows)<=1000:raise ValueError("Require 8–1000 explicitly labelled crops")
-    x=[];y=[];groups=[];hashes=set()
+    x=[];y=[];groups=[];hashes=set();pixel_hashes=set()
     for row in rows:
         if row.get("verified") is not True or row.get("role") not in ROLES or not isinstance(row.get("group"),str) or not row["group"].strip():
             raise ValueError("Manual verified role and source group required")
@@ -33,6 +33,10 @@ def read_examples(path):
         if digest in hashes:raise ValueError("Duplicate image bytes")
         hashes.add(digest)
         image=cv2.imdecode(np.frombuffer(raw,np.uint8),cv2.IMREAD_COLOR)
+        if image is None:raise ValueError("Cannot decode crop")
+        decoded=sha256(str(image.shape).encode()+image.tobytes()).hexdigest()
+        if decoded in pixel_hashes:raise ValueError("Duplicate decoded pixels")
+        pixel_hashes.add(decoded)
         x.append(features(image));y.append(ROLES.index(row["role"]));groups.append(row["group"])
     return np.array(x),np.array(y),np.array(groups),sorted(hashes)
 
@@ -45,7 +49,9 @@ def fit(x,y,groups,validation_groups,epochs=250,seed=17):
     if x.ndim!=2 or x.shape[1]!=513 or not np.isfinite(x).all() or y.shape!=(len(x),) or y.dtype.kind not in "iu" or groups.shape!=(len(x),) or not set(y.tolist())<=set(range(4)):
         raise ValueError("Invalid examples")
     if not 1<=epochs<=1000:raise ValueError("Invalid epoch count")
-    hold=np.isin(groups,list(validation_groups));train=~hold
+    requested=set(validation_groups)
+    if not requested or not requested<=set(groups.tolist()):raise ValueError("Unknown validation group")
+    hold=np.isin(groups,list(requested));train=~hold
     if not train.any() or not hold.any() or set(y[train])!=set(range(4)) or set(y[hold])!=set(range(4)):
         raise ValueError("Disjoint source groups with every role in train and validation required")
     rng=np.random.default_rng(seed)

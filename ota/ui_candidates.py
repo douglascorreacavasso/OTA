@@ -53,7 +53,7 @@ def candidates(image,words,minimum=24):
     return dict(elements=rows,unassigned_words=unassigned,role="unknown",basis="visible_rectangles_and_ocr",interaction_verified=False)
 
 
-def inspect(image,language="eng",reader=read_words):
+def inspect(image,language="eng",reader=read_words,*,model=None,role_threshold=.8):
     """Bounded second OCR pass inside unlabeled candidate borders."""
     initial=reader(image,language)["words"]
     report=candidates(image,initial)
@@ -69,17 +69,28 @@ def inspect(image,language="eng",reader=read_words):
         words=reader(crop,language)["words"]
         row["label_words"]=[q["text"] for q in words]
         if words:row["label_basis"]="interior_ocr"
+    if model is not None:
+        from .ui_learning import predict
+        # Validate even when no boxes were detected; malformed models must not appear successful.
+        predict(np.zeros((16,16,3),np.uint8),model,role_threshold)
+        for row in report["elements"]:
+            x,y,w,h=row["bbox_px"]
+            row["visual_role"]=predict(image[y:y+h,x:x+w],model,role_threshold)
+        report["role_model_status"]="explicit_candidate_model_not_deployment_approved"
     return report
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("image");p.add_argument("--out",required=True);p.add_argument("--language",default="eng");p.add_argument("--consent",action="store_true")
+    p.add_argument("--role-model",help="Explicit local candidate model JSON")
+    p.add_argument("--role-threshold",type=float,default=.8)
     a=p.parse_args()
     if not a.consent:p.error("Authorize local export of visible text")
     if Path(a.out).exists():p.error("Output exists")
     im=cv2.imread(a.image)
-    result=inspect(im,a.language)
+    model=json.loads(Path(a.role_model).read_text(encoding="utf-8")) if a.role_model else None
+    result=inspect(im,a.language,model=model,role_threshold=a.role_threshold)
     with Path(a.out).open("x",encoding="utf-8") as f:json.dump(result,f,ensure_ascii=False,indent=2,allow_nan=False)
 
 if __name__=="__main__":main()
