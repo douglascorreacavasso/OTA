@@ -21,3 +21,5 @@ Estado: documentação inicial de adequação, 15/12/2026. Nenhuma homologação
 
 ## Candidato PTSA — revisão digital offline
 Módulo ota/screen_review.py: compara capturas alinhadas, localiza componentes de mudança e revê transições em vídeo local. CLI: python -m ota.screen_review antes.png depois.png --out mudancas.json; python -m ota.screen_review video.avi --out video.json --limit 300. Limiar e área configuráveis; não identifica ação, controle ou causa, não captura tela ao vivo, tempo nominal não é PTS. Teste: python -m unittest tests.test_screen_review -v (100 pares com alteração controlada e ruído, vídeo MJPG, entradas inválidas). Homologação em interfaces reais e integração ao aplicativo original continuam pendentes.
+
+OCR offline adicional: `python -m ota.screen_ocr captura.png --out texto.json --language por+eng` (Tesseract e idiomas instalados). Texto, caixas e confiança do motor; não equivale ao leitor neural original, nem identifica automaticamente comandos. Teste real de OCR com texto renderizado em três escalas; sem captura automática.
