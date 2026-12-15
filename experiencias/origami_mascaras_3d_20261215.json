@@ -1,0 +1,149 @@
+{
+  "project": "ORIGAMI Mesa de Máscaras 3D",
+  "date": "2026-12-15",
+  "source": {
+    "path": "ota/qualidade3d.py",
+    "blob": "18e2c95ff569f5304a7d42f51db8367ce424e4e9",
+    "dependency": "rgb_check copied verbatim from ota/visao3d.py; remainder not imported"
+  },
+  "origin": "https://github.com/douglascorreacavasso/ORIGAMI/blob/mesa-mascaras-3d-v1-20261215/auditoria/mesa_mascaras_3d_v1_auxiliares_rodada4.json",
+  "integrity": "Three full module files reconstructed locally from connector response; git hash-object verified exact matching blob SHA. Local minimal package stubs; no full application execution.",
+  "input": "Historical ORIGAMI v01-raposa and v01-morcego copies, compacted and coordinates rounded to 6 decimals, orthographic z-buffer 128×128, 12 azimuths each. No photographs or physical cameras.",
+  "rows": [
+    {
+      "id": "v01-raposa",
+      "views": [
+        {
+          "angle": 0,
+          "foreground": 4732,
+          "usable": 4732
+        },
+        {
+          "angle": 30,
+          "foreground": 4090,
+          "usable": 4078
+        },
+        {
+          "angle": 60,
+          "foreground": 2534,
+          "usable": 2524
+        },
+        {
+          "angle": 90,
+          "foreground": 1015,
+          "usable": 1015
+        },
+        {
+          "angle": 120,
+          "foreground": 2536,
+          "usable": 2471
+        },
+        {
+          "angle": 150,
+          "foreground": 4089,
+          "usable": 4089
+        },
+        {
+          "angle": 180,
+          "foreground": 4732,
+          "usable": 4732
+        },
+        {
+          "angle": 210,
+          "foreground": 4090,
+          "usable": 4090
+        },
+        {
+          "angle": 240,
+          "foreground": 2534,
+          "usable": 2462
+        },
+        {
+          "angle": 270,
+          "foreground": 1015,
+          "usable": 1015
+        },
+        {
+          "angle": 300,
+          "foreground": 2536,
+          "usable": 2531
+        },
+        {
+          "angle": 330,
+          "foreground": 4089,
+          "usable": 4077
+        }
+      ]
+    },
+    {
+      "id": "v01-morcego",
+      "views": [
+        {
+          "angle": 0,
+          "foreground": 1593,
+          "usable": 1593
+        },
+        {
+          "angle": 30,
+          "foreground": 1381,
+          "usable": 1381
+        },
+        {
+          "angle": 60,
+          "foreground": 855,
+          "usable": 855
+        },
+        {
+          "angle": 90,
+          "foreground": 311,
+          "usable": 284
+        },
+        {
+          "angle": 120,
+          "foreground": 847,
+          "usable": 847
+        },
+        {
+          "angle": 150,
+          "foreground": 1382,
+          "usable": 1382
+        },
+        {
+          "angle": 180,
+          "foreground": 1593,
+          "usable": 1593
+        },
+        {
+          "angle": 210,
+          "foreground": 1381,
+          "usable": 1381
+        },
+        {
+          "angle": 240,
+          "foreground": 855,
+          "usable": 855
+        },
+        {
+          "angle": 270,
+          "foreground": 311,
+          "usable": 295
+        },
+        {
+          "angle": 300,
+          "foreground": 847,
+          "usable": 847
+        },
+        {
+          "angle": 330,
+          "foreground": 1382,
+          "usable": 1382
+        }
+      ]
+    }
+  ],
+  "synthetic": {
+    "disagreement_pixels": 64
+  },
+  "limits": "CIS protected foreground: tests preservation, not defect detection on real reference photos. OTA checks depth reliability on mesh-derived maps; no independent optical depth on historical models. VOTRA inspect_region and cross_check invoked; no real stereo acquisition. No full integration, MRC/HIP execution, neural weight changes or physical validation.",
+  "training": "record_only_no_weights_updated"
+}
