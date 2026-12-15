@@ -31,3 +31,6 @@ Bancada neural separada: `python -m tests.neural_smoke` baixa explicitamente pes
 
 ## Rodada 5 — eventos textuais de tela
 `python -m ota.screen_events antes.png depois.png --out eventos.json --language por+eng --consent` cruza OCR e mudança de pixels em capturas alinhadas; relata substituição candidata, texto recém-detectado ou não mais detectado. Diferença de OCR sem alteração de pixels não vira evento. Exporta texto localmente com consentimento; não comprova clique, comando, intenção ou causa. Testes: 100 sementes, abstenção e OCR real em texto renderizado.
+
+## Rodada 6 — memória de eventos digitais
+`python -m ota.screen_timeline quadro1.png quadro2.png quadro3.png --out linha.json --consent` processa 2–100 imagens locais em ordem explícita, faz OCR uma vez por quadro, armazena hashes SHA-256, dimensões e transições candidatas. Não grava pixels, relógio fictício ou intenção do operador. Texto exportado pode ser sensível; use somente material autorizado. Não é memória neural nem reconhecimento universal de ações.
