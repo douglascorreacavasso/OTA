@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-15",
+  "round": "R5",
+  "execution": "Python local; routines transcribed from retrieved blobs; NumPy 2.3.5, OpenCV 4.13.0; OTA helper RGB check and bit constants supplied locally; not execution of whole apps",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled synthetic fixture, no neural weight update",
+  "scope": "planted changes in box, scalar series and depth; not actual captures of paper compression",
+  "tool": "OTA",
+  "repo": "OTA",
+  "path": "ota/qualidade3d.py",
+  "blob": "18e2c95ff569f5304a7d42f51db8367ce424e4e9",
+  "routine": "assess",
+  "input": {
+    "shape": [
+      72,
+      72
+    ],
+    "rgb": 100,
+    "reference_m": 0.6,
+    "fault_m": 0.9,
+    "fault_roi": [
+      15,
+      20,
+      45,
+      32
+    ]
+  },
+  "observed": {
+    "control_disagreement": 0,
+    "fault_disagreement": 360,
+    "fault_depth_edge": 168,
+    "usable_fraction": 0.9135802469135802
+  }
+}
