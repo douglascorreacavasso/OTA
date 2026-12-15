@@ -56,3 +56,10 @@ class StructureTests(unittest.TestCase):
         self.assertGreater(r["micro_segments_detected"],0)
         self.assertTrue(any(abs(x-909)<25 and abs(y-700)<10 for x,y in r["detail_points_px"]))
 if __name__=="__main__":unittest.main()
+
+class IntegrationTests(unittest.TestCase):
+    def test_ota_scene(self):
+        from ota.cena3d import analyze_frame
+        a=scene();r=analyze_frame(a,source="photo",roi=(20,20,280,210),structure=True)
+        self.assertIn("structure",r);self.assertTrue(r["structure"]["lines"])
+        self.assertEqual(r["structure"]["surface"]["kind"],"unknown")
