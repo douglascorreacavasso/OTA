@@ -37,3 +37,5 @@ Bancada neural separada: `python -m tests.neural_smoke` baixa explicitamente pes
 
 ## Rodada 7 — candidatos de elementos de interface
 `python -m ota.ui_candidates captura.png --out elementos.json --language por+eng --consent` reconhece contornos retangulares visíveis, deduplica bordas próximas, associa palavras OCR e cria hierarquia de inclusão geométrica. Não identifica botões ou ações comprovadas; papel e interatividade permanecem desconhecidos. 50 variações sintéticas, hierarquia e OCR real renderizado. Interfaces sem bordas, ícones e controles não retangulares continuam pendentes.
+
+Correção de regressão da rodada 7: OCR de quadro inteiro não reconheceu texto cercado por borda no primeiro CI. Acrescentada segunda leitura no interior de até 20 candidatos sem rótulo (sem reprocessar painéis com filhos), com indicação de origem do rótulo e deduplicação de bordas próximas. A regressão inicial não é considerada aprovada.

@@ -30,7 +30,7 @@ def candidates(image,words,minimum=24):
         boxes.append((x,y,bw,bh))
     unique=[]
     for box in sorted(boxes,key=lambda b:b[2]*b[3],reverse=True):
-        if not any(max(abs(a-b) for a,b in zip(box,q))<=4 for q in unique):
+        if not any(max(abs(a-b) for a,b in zip(box,q))<=6 for q in unique):
             unique.append(box)
         if len(unique)>=500:break
     unique.sort(key=lambda b:(b[1],b[0]))
@@ -53,6 +53,25 @@ def candidates(image,words,minimum=24):
     return dict(elements=rows,unassigned_words=unassigned,role="unknown",basis="visible_rectangles_and_ocr",interaction_verified=False)
 
 
+def inspect(image,language="eng",reader=read_words):
+    """Bounded second OCR pass inside unlabeled candidate borders."""
+    initial=reader(image,language)["words"]
+    report=candidates(image,initial)
+    empty=[r for r in report["elements"] if not r["label_words"]]
+    # Prefer inner regions; do not OCR giant nested panels repeatedly.
+    empty.sort(key=lambda r:r["bbox_px"][2]*r["bbox_px"][3])
+    for row in empty[:20]:
+        if any(q["parent_id"]==row["id"] for q in report["elements"]):continue
+        x,y,w,h=row["bbox_px"]
+        pad=5
+        if min(w,h)<2*pad+16:continue
+        crop=image[y+pad:y+h-pad,x+pad:x+w-pad]
+        words=reader(crop,language)["words"]
+        row["label_words"]=[q["text"] for q in words]
+        if words:row["label_basis"]="interior_ocr"
+    return report
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("image");p.add_argument("--out",required=True);p.add_argument("--language",default="eng");p.add_argument("--consent",action="store_true")
@@ -60,7 +79,7 @@ def main():
     if not a.consent:p.error("Authorize local export of visible text")
     if Path(a.out).exists():p.error("Output exists")
     im=cv2.imread(a.image)
-    result=candidates(im,read_words(im,a.language)["words"])
+    result=inspect(im,a.language)
     with Path(a.out).open("x",encoding="utf-8") as f:json.dump(result,f,ensure_ascii=False,indent=2,allow_nan=False)
 
 if __name__=="__main__":main()
