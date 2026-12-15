@@ -4,7 +4,6 @@ No single RGB image proves a shadow, material, metric depth or hidden surface.
 import argparse
 import json
 from pathlib import Path
-import hashlib
 import cv2
 import numpy as np
 from PIL import Image,ImageOps
@@ -30,8 +29,6 @@ def photometric(rgb,reference=None):
     local=cv2.createCLAHE(clipLimit=2.0,tileGridSize=(8,8)).apply(gray)
     local[low]=gray[low]
     log=np.log(np.maximum(lum,.01))
-    smooth=cv2.GaussianBlur(log,(0,0),5)
-    residual=log-smooth
     grad=lambda x:np.hypot(cv2.Sobel(x,cv2.CV_32F,1,0,ksize=3)/8,cv2.Sobel(x,cv2.CV_32F,0,1,ksize=3)/8)
     lgrad=grad(log);cgrad=np.maximum.reduce([grad(chrom[:,:,i]) for i in range(3)])
     valid=~(cv2.dilate(low.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)|clipped)
@@ -77,6 +74,17 @@ def contour_shape(points):
         arc=float(2*np.pi-np.max(np.diff(np.r_[angles,angles[0]+2*np.pi])))
         if err<=max(.85,.018*extent) and arc>=np.pi/4 and .04<=r<=4:
             return dict(kind="circular_arc_candidate",center_px=(center+c*extent).tolist(),radius_px=float(r*extent),fit_rms_px=err,arc_deg=float(np.degrees(arc)))
+    # Elliptical outline candidate (2D only); do not infer a 3D cylinder from an ellipse.
+    if len(p)>=20:
+        (cx,cy),(a,b),theta=cv2.fitEllipse(p.astype(np.float32))
+        if min(a,b)>2 and max(a,b)<8*extent and min(a,b)/max(a,b)>.12:
+            t=np.radians(theta);R=np.array([[np.cos(t),-np.sin(t)],[np.sin(t),np.cos(t)]])
+            uv=(p-[cx,cy])@R;rad=np.linalg.norm(uv/np.array([a/2,b/2]),axis=1)
+            err=float(np.sqrt(np.mean((rad-1)**2))*min(a,b)/2)
+            angles=np.sort(np.arctan2(uv[:,1]/(b/2),uv[:,0]/(a/2))%(2*np.pi))
+            arc=float(2*np.pi-np.max(np.diff(np.r_[angles,angles[0]+2*np.pi])))
+            if err<=max(.85,.018*extent) and arc>=np.pi:
+                return dict(kind="elliptical_curve_candidate",center_px=[float(cx),float(cy)],axes_px=[float(a),float(b)],angle_deg=float(theta),fit_rms_px=err)
     # Preserve noncircular polylines; don't coerce corners into curves.
     closed=np.linalg.norm(p[0]-p[-1])<3
     approx=cv2.approxPolyDP(p.astype(np.float32).reshape(-1,1,2),max(.8,.008*extent),closed).reshape(-1,2)
@@ -156,7 +164,7 @@ def analyze(rgb,*,reference=None,depth=None,intrinsics=None,mask=None,noise_m=.0
             shape_rows.append(row)
     # LSD works on grayscale appearance. Label each segment by corroborating edge channels.
     detector=cv2.createLineSegmentDetector(cv2.LSD_REFINE_STD)
-    lines=[];tile_count=0;native_detail_count=0
+    lines=[];curves=[];detail_points=[];tile_count=0;native_detail_count=0
     for y in range(0,H,448):
         for x in range(0,W,448):
             if tile_count>=max_tiles:break
@@ -164,6 +172,26 @@ def analyze(rgb,*,reference=None,depth=None,intrinsics=None,mask=None,noise_m=.0
             tile=rgb[y:min(H,y+512),x:min(W,x+512)]
             if min(tile.shape[:2])<16:continue
             tm,g,_=photometric(tile)
+            chrom_support=cv2.dilate(tm["chromatic_edge"].astype(np.uint8),np.ones((5,5),np.uint8))
+            valid=(~tm["low_signal"]).astype(np.uint8)*255
+            corners=cv2.goodFeaturesToTrack(g,maxCorners=120,qualityLevel=.015,minDistance=4,mask=valid)
+            if corners is not None:
+                for px,py in corners.reshape(-1,2):
+                    detail_points.append([float(px+x),float(py+y)])
+            edge=cv2.Canny(g,30,90);edge[tm["low_signal"]]=0
+            cs,_=cv2.findContours(edge,cv2.RETR_LIST,cv2.CHAIN_APPROX_NONE)
+            for c in sorted(cs,key=lambda c:cv2.arcLength(c,True),reverse=True)[:120]:
+                if len(c)<20:continue
+                pts=c.reshape(-1,2).astype(float)
+                if max(np.ptp(pts,axis=0))<8:continue
+                row=contour_shape(pts+[x,y])
+                if row["kind"] not in ("circular_arc_candidate","elliptical_curve_candidate"):continue
+                xx,yy=pts.astype(int).T
+                ox=np.clip(np.rint((xx+x)*scale).astype(int),0,size[0]-1);oy=np.clip(np.rint((yy+y)*scale).astype(int),0,size[1]-1)
+                ds=float(depth_edge[oy,ox].mean())
+                row.update(contour_px=(pts[::max(1,len(pts)//160)]+[x,y]).tolist(),basis="appearance_contour",
+                           chromatic_support=float(chrom_support[yy,xx].mean()),depth_edge_support=ds,mesh_boundary_candidate=ds>=.6)
+                curves.append(row)
             ls=detector.detect(g)[0]
             if ls is None:continue
             for a,b,c,d in ls.reshape(-1,4):
@@ -173,7 +201,7 @@ def analyze(rgb,*,reference=None,depth=None,intrinsics=None,mask=None,noise_m=.0
                 xx=np.clip(np.rint(a+(c-a)*samples).astype(int),0,tile.shape[1]-1)
                 yy=np.clip(np.rint(b+(d-b)*samples).astype(int),0,tile.shape[0]-1)
                 if tm["low_signal"][yy,xx].mean()>.4:continue
-                color_support=float(cv2.dilate(tm["chromatic_edge"].astype(np.uint8),np.ones((5,5),np.uint8))[yy,xx].mean())
+                color_support=float(chrom_support[yy,xx].mean())
                 ox=np.clip(np.rint((xx+x)*scale).astype(int),0,size[0]-1);oy=np.clip(np.rint((yy+y)*scale).astype(int),0,size[1]-1)
                 ds=float(depth_edge[oy,ox].mean())
                 native_detail_count+=int(length<24)
@@ -185,7 +213,7 @@ def analyze(rgb,*,reference=None,depth=None,intrinsics=None,mask=None,noise_m=.0
         if tile_count>=max_tiles:break
     lines=sorted(lines,key=lambda q:-q["length_px"])[:2000]
     surface=depth_surface(depth,intrinsics,mask,noise_m) if depth is not None else dict(kind="unknown",reason="no_calibrated_depth",surface_verified=False)
-    report=dict(schema="vision-structure-v1",shape_px=[W,H],overview_scale=scale,photometry=photo,contours=shape_rows,lines=lines,
+    report=dict(schema="vision-structure-v1",shape_px=[W,H],overview_scale=scale,photometry=photo,contours=shape_rows,lines=lines,curves=curves[:2000],detail_points_px=detail_points[:30000],
         native_tiles=tile_count,native_scan_complete=tile_count>=((H+447)//448)*((W+447)//448),micro_segments_detected=native_detail_count,
         surface=surface,mesh_policy="only independent calibrated depth supports metric geometry; RGB contours remain candidates")
     return report,masks,enhanced
@@ -201,7 +229,7 @@ def export(rgb,out,**kwargs):
     for q in r["lines"]:
         a,b=np.rint(q["endpoints_px"]).astype(int)
         cv2.line(overlay,tuple(a),tuple(b),(40,220,80) if q["mesh_boundary_candidate"] else (255,175,30),1,cv2.LINE_AA)
-    for q in r["contours"]:
+    for q in r["contours"]+r["curves"]:
         cv2.polylines(overlay,[np.rint(q["contour_px"]).astype(np.int32)],True,(40,180,255),1,cv2.LINE_AA)
     Image.fromarray(overlay).save(out/"estrutura.png")
     (out/"estrutura.json").write_text(json.dumps(r,indent=2,allow_nan=False),encoding="utf-8")
@@ -221,5 +249,5 @@ def main():
         with Image.open(a.mask) as im:mask=np.array(im.convert("L"))==255
     r=export(read(a.image),a.out,reference=read(a.reference) if a.reference else None,
         depth=np.load(a.depth_npy,allow_pickle=False) if a.depth_npy else None,intrinsics=a.intrinsics,mask=mask,noise_m=a.noise_m)
-    print(json.dumps({k:v for k,v in r.items() if k not in ("lines","contours")},indent=2))
+    print(json.dumps({k:v for k,v in r.items() if k not in ("lines","contours","curves","detail_points_px")},indent=2))
 if __name__=="__main__":main()

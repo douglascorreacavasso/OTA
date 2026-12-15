@@ -21,6 +21,7 @@ class StructureTests(unittest.TestCase):
         self.assertFalse(r["shadow_verified"])
         d,m,_=analyze(b,reference=a)
         self.assertTrue(d["lines"]);self.assertFalse(any(l["mesh_boundary_candidate"] for l in d["lines"]))
+        self.assertTrue(d["curves"]);self.assertFalse(any(l["mesh_boundary_candidate"] for l in d["curves"]))
         self.assertEqual(d["surface"]["kind"],"unknown")
     def test_low_signal_and_contours(self):
         a=scene();a[:20]=0
@@ -53,4 +54,5 @@ class StructureTests(unittest.TestCase):
         r,_,_=analyze(a)
         self.assertTrue(r["native_scan_complete"])
         self.assertGreater(r["micro_segments_detected"],0)
+        self.assertTrue(any(abs(x-909)<25 and abs(y-700)<10 for x,y in r["detail_points_px"]))
 if __name__=="__main__":unittest.main()
