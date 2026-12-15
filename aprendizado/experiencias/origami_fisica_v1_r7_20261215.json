@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-15",
+  "round": "R7",
+  "execution": "Python local in container, NumPy 2.3.5 and OpenCV 4.13.0; manually transcribed routines from retrieved source blobs, including OTA rgb_check and constants; assertions executed",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled evidence only, no neural weights updated",
+  "scope": "planted geometric width error, premature stop in scalar time series, depth discrepancy; not actual 3D frames or measured paper",
+  "tool": "OTA",
+  "repo": "OTA",
+  "path": "ota/qualidade3d.py",
+  "blob": "18e2c95ff569f5304a7d42f51db8367ce424e4e9",
+  "helperBlob": "d11ef5f48809f786858db5e317e92ba3dec92a1b",
+  "routine": "assess",
+  "input": {
+    "shape": [
+      80,
+      80
+    ],
+    "rgb": 100,
+    "reference_m": 0.5,
+    "fault_m": 0.65,
+    "fault_roi": [
+      24,
+      20,
+      44,
+      40
+    ]
+  },
+  "observed": {
+    "control_disagreement": 0,
+    "fault_disagreement": 400,
+    "fault_depth_edge": 160,
+    "usable_fraction": 0.924375
+  }
+}
