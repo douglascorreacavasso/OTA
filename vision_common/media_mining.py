@@ -124,7 +124,7 @@ def video_frames(path,interval):
     with av.open(str(path)) as container:
         if not container.streams.video:raise ValueError("No video stream")
         stream=container.streams.video[0]
-        origin=float(container.start_time/av.time_base) if container.start_time is not None else float(stream.start_time*stream.time_base) if stream.start_time is not None else 0.
+        origin=float(container.start_time/av.time_base) if container.start_time is not None else 0.
         last=None;next_time=-float("inf");tail=None
         for frame in container.decode(stream):
             if frame.pts is None or frame.time_base is None:raise ValueError("Frame without presentation timestamp")
@@ -143,7 +143,7 @@ def extract_audio(path,wav):
     with av.open(str(path)) as c:
         if not c.streams.audio:return None
         stream=c.streams.audio[0]
-        origin=float(c.start_time/av.time_base) if c.start_time is not None else float(stream.start_time*stream.time_base) if stream.start_time is not None else 0.
+        origin=float(c.start_time/av.time_base) if c.start_time is not None else 0.
         res=av.AudioResampler(format="s16",layout="mono",rate=16000)
         pos=0;gaps=0
         with wave.open(str(wav),"wb") as out:
@@ -181,20 +181,22 @@ class Speech:
                                         local_files_only=not self.download)
             segs,meta=self.model.transcribe(str(wav),language=None if self.language=="auto" else self.language,
                     word_timestamps=True,vad_filter=True,beam_size=5)
-            segments=[];words=[]
+            segments=[];words=[];all_word_times=True
             for s in segs:
                 row=dict(start_s=float(s.start),end_s=float(s.end),text=s.text,
                          avg_logprob=float(s.avg_logprob),no_speech_probability=float(s.no_speech_prob))
                 segments.append(row)
+                if not s.words and s.text.strip():all_word_times=False
                 for w in s.words or []:
                     if w.start is not None and w.end is not None:
                         words.append(dict(start_s=float(w.start),end_s=float(w.end),text=w.word,
                                           model_word_probability=float(w.probability)))
+                    else:all_word_times=False
             return dict(status="ok",language=meta.language,language_probability=float(meta.language_probability),
-                        model=self.model_name,device=self.device,audio=info,segments=segments,words=words)
+                        model=self.model_name,device=self.device,audio=info,segments=segments,words=words if all_word_times else [],
+                        alignment_granularity="word" if all_word_times else "segment")
 
-def capture_event(folder,t,frame,box,kind,delta,language,ocr_reader):
-    idx=len(list(folder.glob("frame-*.png")))//1
+def capture_event(folder,t,frame,box,kind,delta,language,ocr_reader,idx=0):
     stem=f"frame-{idx:06d}"
     path=folder/(stem+".png");save_img(path,frame)
     annotation=None
@@ -214,7 +216,7 @@ def mine_video(path,folder,interval=.25,stable_s=.8,periodic_s=30.,language="por
     events=[];anchor=prev=None;last_t=None;last_capture=0.;pending=False;stable_since=None
     for t,frame in frame_reader(path,interval):
         if anchor is None:
-            events.append(capture_event(folder,t,frame,None,"initial_frame",0.,language,ocr_reader))
+            events.append(capture_event(folder,t,frame,None,"initial_frame",0.,language,ocr_reader,len(events)))
             anchor=prev=frame;last_t=t;last_capture=t;continue
         if t<last_t:raise ValueError("Non-monotonic sample timestamps")
         change,box=difference(anchor,frame);motion,motion_box=difference(prev,frame)
@@ -225,18 +227,23 @@ def mine_video(path,folder,interval=.25,stable_s=.8,periodic_s=30.,language="por
             else:stable_since=None
             if stable_since is not None and t-stable_since>=stable_s and box is not None and change>=.00012:
                 kind="stable_visual_change" if change>=.008 else "localized_visual_change"
-                events.append(capture_event(folder,t,frame,box,kind,change,language,ocr_reader))
+                events.append(capture_event(folder,t,frame,box,kind,change,language,ocr_reader,len(events)))
                 anchor=frame;last_capture=t;pending=False;stable_since=None
             elif stable_since is not None and t-stable_since>=stable_s and box is None:
                 pending=False;stable_since=None
+        # Preserve brief local changes while a screen demonstration remains dynamic.
+        # A changed region does not establish a click or its cause.
+        if pending and motion_box is not None and .00012<=motion<.008 and t-last_capture>=1.5:
+            events.append(capture_event(folder,t,frame,motion_box,"transient_local_change",motion,language,ocr_reader,len(events)))
+            last_capture=t
         if t-last_capture>=periodic_s:
-            events.append(capture_event(folder,t,frame,box,"periodic_snapshot",change,language,ocr_reader))
+            events.append(capture_event(folder,t,frame,box,"periodic_snapshot",change,language,ocr_reader,len(events)))
             anchor=frame;last_capture=t;pending=False;stable_since=None
         prev=frame;last_t=t
     if prev is None:raise ValueError("No decoded video frames")
     if last_t>last_capture+1e-6:
         change,box=difference(anchor,prev)
-        events.append(capture_event(folder,last_t,prev,box,"final_frame",change,language,ocr_reader))
+        events.append(capture_event(folder,last_t,prev,box,"final_frame",change,language,ocr_reader,len(events)))
     return events
 
 def timeline(speech,events):
@@ -289,6 +296,8 @@ def documents(folder,source,report):
             if e["annotated"]:doc.add_paragraph("Original sem marcação: "+e["frame"])
             for region in e["extracted_regions"]:
                 doc.add_paragraph("Recorte visual candidato: "+region["file"])
+                doc.add_picture(str(folder/region["file"]),width=Inches(4.5))
+                lines.extend([f"![Recorte visual candidato]({region['file']})",""])
     doc.save(folder/"aula.docx")
     (folder/"aula.md").write_text("\n".join(lines),encoding="utf-8")
     speech=report["speech"]
