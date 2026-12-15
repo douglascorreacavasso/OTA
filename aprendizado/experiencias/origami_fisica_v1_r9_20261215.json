@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-15",
+  "round": "R9",
+  "execution": "Python local in container /tmp/aux_r9.py, NumPy 2.3.5, OpenCV 4.13.0; isolated transcribed routines reused from R8, current source blobs rechecked and unchanged; assertions executed",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled fixtures, no neural weights updated",
+  "scope": "analytic orthographic projection, planted moment series and depth error; not actual ORIGAMI frames or laboratory measurements",
+  "tool": "OTA",
+  "repo": "OTA",
+  "path": "ota/qualidade3d.py",
+  "blob": "18e2c95ff569f5304a7d42f51db8367ce424e4e9",
+  "helperBlob": "d11ef5f48809f786858db5e317e92ba3dec92a1b",
+  "routine": "assess",
+  "input": {
+    "shape": [
+      96,
+      112
+    ],
+    "rgb": 100,
+    "reference_m": 0.5,
+    "fault_m": 0.7,
+    "fault_roi": [
+      28,
+      30,
+      58,
+      50
+    ]
+  },
+  "observed": {
+    "control_disagreement": 0,
+    "fault_disagreement": 600,
+    "fault_depth_edge": 200,
+    "usable_fraction": 0.9345238095238095
+  }
+}
