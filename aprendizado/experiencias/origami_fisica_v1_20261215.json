@@ -1,0 +1,42 @@
+{
+  "schema": "origami-physics-fixture-v1",
+  "date": "2026-12-15",
+  "source": "douglascorreacavasso/ORIGAMI",
+  "execution": "Python/NumPy/OpenCV; rotinas selecionadas transcritas do código lido e executadas isoladamente em bancada sintética",
+  "training": "fixture rotulada para futura ingestão; nenhum peso neural atualizado; sem homologação de aplicativo",
+  "labels": {
+    "control": "esperado válido no teste",
+    "fault": "falha plantada e detectada"
+  },
+  "status": "synthetic_test_pass",
+  "tool": "OTA",
+  "source_blob": "18e2c95ff569f5304a7d42f51db8367ce424e4e9",
+  "routine": "ota/qualidade3d.py::assess",
+  "input": {
+    "shape": [
+      64,
+      64
+    ],
+    "depth_m": 1,
+    "fault_roi": [
+      24,
+      24,
+      40,
+      40
+    ],
+    "fault_depth_m": 1.2,
+    "alternate_depth_m": 1
+  },
+  "expected": {
+    "control_disagreement": 0,
+    "fault_disagreement": 256
+  },
+  "observed": {
+    "control_disagreement": 0,
+    "fault_disagreement": 256,
+    "fault_depth_edge": 128,
+    "usable_control": 1,
+    "usable_fault": 0.9208984375
+  },
+  "rule": "Profundidade discordante não entra em medida confiável; mapa sintético, não captura física."
+}
