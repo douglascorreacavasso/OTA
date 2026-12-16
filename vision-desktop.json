@@ -24,7 +24,8 @@
     "Processar vídeos e fotos": "vision_common.media_mining",
     "Estruturas, curvas e iluminação": "vision_common.structure",
     "Memória estrutural e zoom": "vision_common.structure_memory",
-    "Preparar motor de transcrição": "vision_common.speech_setup"
+    "Preparar motor de transcrição": "vision_common.speech_setup",
+    "Recuperar transcrição": "vision_common.media_recovery"
   },
   "native_tools": {
     "Revisão de tela": "ota.screen_review",
@@ -43,7 +44,8 @@
     "Processar vídeos e fotos": "vision_common.media_mining",
     "Estruturas, curvas e iluminação": "vision_common.structure",
     "Memória estrutural e zoom": "vision_common.structure_memory",
-    "Preparar motor de transcrição": "vision_common.speech_setup"
+    "Preparar motor de transcrição": "vision_common.speech_setup",
+    "Recuperar transcrição": "vision_common.media_recovery"
   },
   "native_extra": []
 }
