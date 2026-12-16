@@ -11,4 +11,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install numpy opencv-python-headless
-      - run: python -m unittest tests.test_digital_events tests.test_ui_components -v
+      - run: python -m unittest tests.test_digital_events tests.test_ui_components tests.test_ui_tracking -v
