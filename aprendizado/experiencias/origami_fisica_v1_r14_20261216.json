@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-16",
+  "round": "R14",
+  "execution": "Python local /tmp/r14aux.py, NumPy 2.3.5 OpenCV 4.13.0; isolated manually transcribed routines reused from R13, current source hashes checked; assertions executed",
+  "scope": "synthetic displacement and depth faults, synthetic regime seeded by R14 released hinge energy; not actual simulator captures",
+  "training": "labeled fixtures only; no neural weight updates",
+  "tool": "OTA",
+  "repo": "OTA",
+  "path": "ota/qualidade3d.py",
+  "blob": "18e2c95ff569f5304a7d42f51db8367ce424e4e9",
+  "routine": "assess",
+  "input": {
+    "shape": [
+      96,
+      104
+    ],
+    "rgb": 100,
+    "reference_m": 0.5,
+    "fault_m": 0.65,
+    "roi": [
+      20,
+      25,
+      50,
+      45
+    ]
+  },
+  "observed": {
+    "control_disagreement": 0,
+    "fault_disagreement": 600,
+    "fault_depth_edge": 200,
+    "usable_fraction": 0.9294871794871795
+  }
+}
