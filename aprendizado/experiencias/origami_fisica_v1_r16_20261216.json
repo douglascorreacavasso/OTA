@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-16",
+  "round": "R16",
+  "execution": "Python local /tmp/r16aux.py actually executed, NumPy 2.3.5 OpenCV 4.13.0; isolated manually transcribed routines from R15 reused, source hashes checked",
+  "scope": "synthetic magnified thickness boxes, reaction-force regime and planted depth fault; not actual simulator captures",
+  "training": "labeled fixtures only; no neural weight updates",
+  "tool": "OTA",
+  "repo": "OTA",
+  "path": "ota/qualidade3d.py",
+  "blob": "18e2c95ff569f5304a7d42f51db8367ce424e4e9",
+  "routine": "assess",
+  "input": {
+    "shape": [
+      104,
+      112
+    ],
+    "rgb": 100,
+    "reference_m": 0.5,
+    "fault_m": 0.65,
+    "roi": [
+      20,
+      25,
+      54,
+      45
+    ]
+  },
+  "observed": {
+    "control_disagreement": 0,
+    "fault_disagreement": 680,
+    "fault_depth_edge": 216,
+    "usable_fraction": 0.9320054945054945
+  }
+}
