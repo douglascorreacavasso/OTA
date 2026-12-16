@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-16",
+  "round": "R15",
+  "execution": "Python local /tmp/r15aux.py, NumPy 2.3.5 OpenCV 4.13.0; isolated manually transcribed routines reused from R14, source hashes verified; assertions executed",
+  "scope": "magnified thickness boxes and synthetic energy series seeded by R15 numerical examples; planted depth fault; not actual simulator captures",
+  "training": "labeled fixtures only; no neural weight updates",
+  "tool": "OTA",
+  "repo": "OTA",
+  "path": "ota/qualidade3d.py",
+  "blob": "18e2c95ff569f5304a7d42f51db8367ce424e4e9",
+  "routine": "assess",
+  "input": {
+    "shape": [
+      100,
+      104
+    ],
+    "rgb": 100,
+    "reference_m": 0.5,
+    "fault_m": 0.65,
+    "roi": [
+      20,
+      25,
+      52,
+      45
+    ]
+  },
+  "observed": {
+    "control_disagreement": 0,
+    "fault_disagreement": 640,
+    "fault_depth_edge": 208,
+    "usable_fraction": 0.928076923076923
+  }
+}
