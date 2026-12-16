@@ -23,7 +23,8 @@
     "Reconstrução orbital 360": "vision_common.orbit",
     "Processar vídeos e fotos": "vision_common.media_mining",
     "Estruturas, curvas e iluminação": "vision_common.structure",
-    "Memória estrutural e zoom": "vision_common.structure_memory"
+    "Memória estrutural e zoom": "vision_common.structure_memory",
+    "Preparar motor de transcrição": "vision_common.speech_setup"
   },
   "native_tools": {
     "Revisão de tela": "ota.screen_review",
@@ -41,7 +42,8 @@
     "Cena 3D (ROI/estéreo)": "ota.cena3d",
     "Processar vídeos e fotos": "vision_common.media_mining",
     "Estruturas, curvas e iluminação": "vision_common.structure",
-    "Memória estrutural e zoom": "vision_common.structure_memory"
+    "Memória estrutural e zoom": "vision_common.structure_memory",
+    "Preparar motor de transcrição": "vision_common.speech_setup"
   },
   "native_extra": []
 }
