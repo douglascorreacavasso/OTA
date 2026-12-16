@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-16",
+  "round": "R11",
+  "execution": "Actual local Python /tmp/origami_r11_aux.py, NumPy 2.3.5 and OpenCV 4.13.0; manually transcribed isolated routines from unchanged source blobs, assertions executed",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled fixture only; no neural weights trained",
+  "scope": "numerical R11 positions and drift used as seeds, synthetic boxes, time series and depth maps with planted faults; not actual renderer captures or whole applications",
+  "tool": "OTA",
+  "repo": "OTA",
+  "path": "ota/qualidade3d.py",
+  "blob": "18e2c95ff569f5304a7d42f51db8367ce424e4e9",
+  "helperBlob": "d11ef5f48809f786858db5e317e92ba3dec92a1b",
+  "routine": "assess",
+  "input": {
+    "shape": [
+      96,
+      96
+    ],
+    "rgb": 100,
+    "reference_m": 0.502038,
+    "fault_m": 0.65,
+    "roi": [
+      28,
+      24,
+      52,
+      44
+    ]
+  },
+  "observed": {
+    "control": {
+      "invalid": 0,
+      "low_texture": 9216,
+      "depth_edge": 0,
+      "highlight": 0,
+      "disagreement": 0,
+      "usable_fraction": 1
+    },
+    "planted_fault": {
+      "invalid": 0,
+      "low_texture": 9216,
+      "depth_edge": 176,
+      "highlight": 0,
+      "disagreement": 480,
+      "usable_fraction": 0.9379340277777778
+    }
+  }
+}
