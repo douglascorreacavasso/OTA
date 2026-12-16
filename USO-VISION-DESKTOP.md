@@ -10,3 +10,5 @@ Motor upstream: https://github.com/SYSTRAN/faster-whisper (dependência, não fo
 
 ## Recuperação de transcrição (0.3.2)
 Cada vídeo salva speech-checkpoint.json antes da análise visual e visual-checkpoint.json após completar a varredura, com SHA-256 da mídia e de cada figura. Para recuperar o texto de uma análise visual concluída, use Recuperar transcrição (modelo medium previamente preparado, CPU) ou `python -m vision_common.media_recovery VIDEO --prior PASTA_DO_ITEM --out NOVA_PASTA --project OTA --model medium --consent`. CLI aceita demais modelos e dispositivo, download explicitamente autorizado. Verifica origem e imagens, não recaptura o vídeo, preserva a pasta anterior, só publica o novo DOCX se houver fala não vazia. Não retoma ainda uma varredura visual interrompida no meio; checkpoint de fala registrado para futura retomada. Sem garantia de acurácia integral.
+
+Atualização: --reuse-speech reutiliza checkpoint de fala com hash da mídia e validação de timestamps; --reuse-speech --rescan-visual reinicia somente a análise visual se ainda não houver checkpoint visual completo. Não retoma do quadro exato em que parou, mas preserva toda a etapa já concluída.
