@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-16",
+  "round": "R12",
+  "execution": "Python local /tmp/r12aux.py, NumPy 2.3.5 OpenCV 4.13.0; manually transcribed isolated routines from fetched source blobs, assertions actually executed",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled fixtures only; no neural weights trained",
+  "scope": "planted geometric, permanent-strain series and depth faults; not real ORIGAMI renderer captures or output of whole auxiliary applications",
+  "tool": "OTA",
+  "repo": "OTA",
+  "path": "ota/qualidade3d.py",
+  "blob": "18e2c95ff569f5304a7d42f51db8367ce424e4e9",
+  "helperBlob": "d11ef5f48809f786858db5e317e92ba3dec92a1b",
+  "routine": "assess",
+  "input": {
+    "shape": [
+      90,
+      100
+    ],
+    "rgb": 100,
+    "reference_m": 0.6,
+    "fault_m": 0.8,
+    "roi": [
+      25,
+      30,
+      55,
+      48
+    ]
+  },
+  "observed": {
+    "control_disagreement": 0,
+    "fault_disagreement": 540,
+    "fault_depth_edge": 192,
+    "usable_fraction": 0.9288888888888889
+  }
+}
