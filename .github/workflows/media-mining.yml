@@ -9,6 +9,7 @@ jobs:
   media:
     runs-on: ubuntu-latest
     env:
+      VISION_PROJECT: OTA
       PYTHONPATH: .
     steps:
       - uses: actions/checkout@v4
