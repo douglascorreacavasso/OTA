@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-16",
+  "round": "R13",
+  "execution": "Python local /tmp/r13aux.py; NumPy 2.3.5 OpenCV 4.13.0; isolated manually transcribed routines from R12 reused after source SHA check; assertions executed",
+  "scope": "synthetic boxes derived from seam diagnostic, synthetic regime from two computed energies, planted depth maps; not actual renderer captures",
+  "training": "labeled fixtures only, no neural weight updates",
+  "tool": "OTA",
+  "repo": "OTA",
+  "path": "ota/qualidade3d.py",
+  "blob": "18e2c95ff569f5304a7d42f51db8367ce424e4e9",
+  "routine": "assess",
+  "input": {
+    "shape": [
+      96,
+      100
+    ],
+    "rgb": 100,
+    "reference_m": 0.5,
+    "fault_m": 0.65,
+    "roi": [
+      20,
+      25,
+      48,
+      45
+    ]
+  },
+  "observed": {
+    "control_disagreement": 0,
+    "fault_disagreement": 560,
+    "fault_depth_edge": 192,
+    "usable_fraction": 0.93125
+  }
+}
