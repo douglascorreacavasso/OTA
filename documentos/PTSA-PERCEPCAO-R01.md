@@ -1,0 +1,3 @@
+# Rodada 01 — percepção digital embutível
+Base main fd78c7c7461422aa0dc43df8a0007cde00501786. API Python aditiva ota.digital_events.compare / DigitalEvents.update: RGB alinhado, caixas xyxy, fração de pixels alterados, tempo fornecido pelo chamador. Sem inferir cliques ou ações; não captura nem grava telas. Estado de um quadro por sessão; resolução variável exige nova sessão. Limite 8K por área não é benchmark de desempenho.
+Teste: python -m unittest tests.test_digital_events -v (100 sementes sintéticas, sequência e entradas inválidas). Instalação e desempenho reais, OCR, UI e integração com consumidores ainda pendentes. Não substitui motores 3D ou candidatos anteriores. Rollback: não incorporar este PR ou revertê-lo.
