@@ -1,0 +1,2 @@
+# R02 — componentes visuais de interface
+API ota.ui_components.detect: candidatos retangulares por bordas de cor, polígonos convexos, deduplicação espacial e limite de resultados. Não classifica botão/menu/campo nem extrai DOM; formas decorativas podem ser candidatas e elementos sem borda podem faltar. Sem captura de tela. Testes sintéticos com 100 posições/cores de referência, vazio, inválidos e limite. Próximo: OCR, hierarquia, semântica e benchmark real com temas/DPI. R01 preservada. Rollback: reverter commit R02.
