@@ -1,0 +1,2 @@
+# R11 — referências de aparência de materiais
+texture_reference reutiliza LBP multiescala e GLCM de scikit-image e cor LAB de OpenCV. Compara recortes isolados com referências fornecidas, ordena por distância de descritores. Não classifica material físico, rugosidade, albedo ou BRDF; iluminação e escala influenciam. Complementa material_appearance.py sem substituí-lo. Testes com biblioteca real e 20 amostras sintéticas, orientação e validação. Pendente biblioteca de fotos rotuladas, teste cego, memória persistente e integração UI/SDK.
