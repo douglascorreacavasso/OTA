@@ -1,0 +1,86 @@
+name: Offline transcription test kit
+on:
+  push:
+    branches: ['ptsa/visao-20261215']
+    paths: ['.github/workflows/offline-transcription-kit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build offline wheelhouse
+        run: |
+          mkdir -p kit/wheels
+          python -m pip download --only-binary=:all: --dest kit/wheels 'faster-whisper>=1.1,<2' 'av>=13,<17'
+          python -m pip install --no-index --find-links kit/wheels 'faster-whisper>=1.1,<2'
+      - name: Fetch multilingual model and source
+        run: |
+          python - <<'PY'
+          from faster_whisper.utils import download_model
+          from pathlib import Path
+          import shutil,hashlib,json
+          path=download_model("small",output_dir="kit/model")
+          for name in ("model.bin","config.json","tokenizer.json"):
+              assert (Path(path)/name).is_file(), name
+          shutil.copytree("vision_common","kit/vision_common")
+          files={str(p.relative_to("kit")):hashlib.file_digest(p.open("rb"),"sha256").hexdigest() for p in Path("kit").rglob("*") if p.is_file()}
+          Path("kit/SHA256.json").write_text(json.dumps(files))
+          PY
+          tar -cf kit.tar -C kit .
+          split -b 90M -d -a 2 kit.tar kit-part-
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-kit-part-00
+          path: kit-part-00
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-kit-part-01
+          path: kit-part-01
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-kit-part-02
+          path: kit-part-02
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-kit-part-03
+          path: kit-part-03
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-kit-part-04
+          path: kit-part-04
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-kit-part-05
+          path: kit-part-05
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-kit-part-06
+          path: kit-part-06
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error

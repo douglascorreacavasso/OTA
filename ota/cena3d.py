@@ -30,7 +30,7 @@ def project_depth(depth, camera):
     return np.stack(((x-camera.cx)*z/camera.fx, (y-camera.cy)*z/camera.fy, z), axis=-1)
 
 
-def analyze_frame(rgb, *, source, depth=None, near_score=None, model=None, roi=None, camera=None):
+def analyze_frame(rgb, *, source, depth=None, near_score=None, model=None, roi=None, camera=None, material_model=None, material_threshold=.8, structure=False):
     """Physical images only. Model is injected/reused; depth is calibrated optical Z."""
     rgb_check(rgb)
     if source not in ('photo', 'camera'):
@@ -85,6 +85,14 @@ def analyze_frame(rgb, *, source, depth=None, near_score=None, model=None, roi=N
             region['center_xyz_m'] = np.median(pts, axis=0).tolist()
             limits = np.percentile(pts[:, :2], [10,90], axis=0)
             region['extent_xy_p10_p90_m'] = (limits[1]-limits[0]).tolist()
+    if material_model is not None:
+        from vision_common.annotate import annotate
+        annotate(rgb,result['regions'],material_model,material_threshold)
+    if structure:
+        from vision_common.structure import analyze as analyze_structure
+        intr=(camera.fx,camera.fy,camera.cx,camera.cy) if camera is not None else None
+        report,_,_=analyze_structure(rgb,depth=depth if intr else None,intrinsics=intr,mask=fg)
+        result["structure"]=report
     return result
 
 
@@ -123,12 +131,17 @@ def main():
     p.add_argument('--baseline-m',type=float); p.add_argument('--doffs',type=float,default=0); p.add_argument('--disparities',type=int,default=96)
     p.add_argument('--roi',type=int,nargs=4); p.add_argument('--roi-only',action='store_true'); p.add_argument('--download-model',action='store_true')
     p.add_argument('--stride',type=int,default=2)
+    p.add_argument('--material-model');p.add_argument('--material-threshold',type=float,default=.8)
+    p.add_argument('--structure',action='store_true',help='Analyze contours, shadows and native details separately')
     a = p.parse_args()
     if sum(bool(x) for x in (a.right,a.depth_npy,a.roi_only)) > 1: p.error('Choose a single input mode')
     def read(path):
         with Image.open(path) as im: return np.array(ImageOps.exif_transpose(im).convert('RGB'))
     rgb=read(a.image); camera=Camera(*a.intrinsics) if a.intrinsics else None
-    kw=dict(source='photo',roi=a.roi,camera=camera)
+    kw=dict(source='photo',roi=a.roi,camera=camera,structure=a.structure)
+    if a.material_model:
+        from vision_common.annotate import load
+        kw.update(material_model=load(a.material_model),material_threshold=a.material_threshold)
     if a.right:
         if camera is None or a.baseline_m is None: p.error('Stereo needs intrinsics and baseline')
         _,kw['depth']=stereo_depth(rgb,read(a.right),camera.fx,a.baseline_m,a.doffs,a.disparities)
