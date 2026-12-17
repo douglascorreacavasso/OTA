@@ -29,7 +29,8 @@
     "Consolidar documentos de um lote": "vision_common.batch_document",
     "Retomar áudio por blocos": "vision_common.speech_chunks",
     "Revisar transcrição (JSON)": "vision_common.transcript_review",
-    "Editor visual de transcrição": "vision_common.transcript_editor"
+    "Editor visual de transcrição": "vision_common.transcript_editor",
+    "Revisão por interlocutor": "vision_common.speaker_review"
   },
   "native_tools": {
     "Revisão de tela": "ota.screen_review",
@@ -53,7 +54,8 @@
     "Consolidar documentos de um lote": "vision_common.batch_document",
     "Retomar áudio por blocos": "vision_common.speech_chunks",
     "Revisar transcrição (JSON)": "vision_common.transcript_review",
-    "Editor visual de transcrição": "vision_common.transcript_editor"
+    "Editor visual de transcrição": "vision_common.transcript_editor",
+    "Revisão por interlocutor": "vision_common.speaker_review"
   },
   "native_extra": []
 }
