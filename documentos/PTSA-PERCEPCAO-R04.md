@@ -1,0 +1,2 @@
+# R04 — observação de ações digitais
+correlate liga evento de ponteiro fornecido por log autorizado às observações R01/R03 e à região de mudança. Preserva ambiguidade, verifica intervalo e latência, nunca deduz clique dos pixels nem afirma causalidade ou significado. Não captura entradas, não automatiza ações. 100 casos integrados sobre imagens sintéticas e casos negativos. Pendente: adaptador de eventos autorizado, reconhecimento semântico, avaliação de interfaces reais, GUI/instalador. Rollback: reverter R04.

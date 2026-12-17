@@ -1,0 +1,2 @@
+# R05 — sequências de procedimentos observados
+procedure_observation.summarize agrupa observações R04 ordenadas por pausa temporal, produz etapas com referência SHA-256 da observação original e conta sequências estruturais repetidas. Não comprova equivalência semântica, não infere intenção, não executa ações e não grava eventos. O hash identifica a representação recebida, não autentica o evento. Testes com 100 sequências repetidas e casos negativos. Pendente: coleta autorizada, revisão semântica, interface e aprendizagem real. Rollback: reverter R05.

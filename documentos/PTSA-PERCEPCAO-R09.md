@@ -1,0 +1,2 @@
+# R09 — relações visuais digitais
+ui_relations.build consome detect (R02) ou UITracker (R03), produz grafo de relações geométricas entre caixas: alinhamento, posição, sobreposição e inclusão. render usa OpenCV para sobrepor IDs em uma cópia RGB. Não deduz hierarquia DOM, parentesco semântico ou ordem de empilhamento. Testes de 100 variações sintéticas e detector real OpenCV em imagem sintética. Pendente: benchmark de interfaces reais, semântica, GUI/SDK. Preserva grafo 3D existente. Rollback: reverter R09.
