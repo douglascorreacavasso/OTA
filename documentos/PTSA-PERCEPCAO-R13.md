@@ -1,0 +1,2 @@
+# R13 — grafo perceptivo por NetworkX
+MultiDiGraph preserva observações de R09 com IDs restritos a cada quadro, relações geométricas múltiplas, timestamp e SHA-256 do relatório. Exportação JSON e consulta de vizinhança por saltos via algoritmos NetworkX. Não une identidades entre quadros, não aprende semântica, não infere hierarquia funcional. Limites de quadros, nós e arestas. Testes reais da biblioteca em 30 pares de grafos sintéticos, isolamento de identidade e limites. Pendente persistência, integração SDK/GUI e aprendizado validado. Rollback: reverter R13.
