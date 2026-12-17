@@ -1,0 +1,2 @@
+# R10 — regressão visual de interfaces
+visual_regression.compare reutiliza SSIM de scikit-image e diferença/segmentação OpenCV. Compara capturas RGB alinhadas, detecta regiões alteradas, permite máscara explícita para regiões dinâmicas, registra similaridade estrutural e mudanças cromáticas. Não determina automaticamente se alteração é defeito; não valida alinhamento, semântica ou acessibilidade. Testes 100 alterações sintéticas, máscara e entradas inválidas. Pendente: capturas reais de aplicações, aprovação de baseline, GUI/instalador. Rollback: reverter R10.
