@@ -1,0 +1,2 @@
+# R12 — mudanças de iluminação aparentes
+illumination_events.compare usa NumPy e OpenCV, ganho robusto por canal em RGB linear, suporte de pixels e regiões residuais. Exige quadros alinhados e não saturados; não identifica a causa física, sombras ou luz 3D de forma inequívoca. Complementa light_v13 e light_evidence_v12 existentes. Testes de 30 pares sintéticos com ganho e alteração local, casos idênticos e escuros. Pendente avaliação de vídeos reais, registro geométrico, integração ao motor/GUI e instalador. Rollback: reverter R12.
