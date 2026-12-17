@@ -12,4 +12,4 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements-visual-memory.txt
       - run: python -c "import faiss; print(faiss.__version__)"
-      - run: python -m unittest tests.test_visual_memory_faiss -v
+      - run: python -m unittest tests.test_visual_memory_faiss tests.test_context_memory -v
