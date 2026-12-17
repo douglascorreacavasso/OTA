@@ -24,3 +24,7 @@ Lotes com mais de um arquivo geram caderno.docx (ou caderno-parcial.docx quando 
 
 ## Revisão e legendas (0.3.4)
 Cada transcrição com segmentos exporta legendas.srt e legendas.vtt (sufixo -parcial quando incompleta). Tempos por segmento, sem inventar fala. Ferramenta Revisar transcrição (JSON): `python -m vision_common.transcript_review template --prior ITEM --out revisao.json`; edite apenas corrected_text; `python -m vision_common.transcript_review apply VIDEO --prior ITEM --edits revisao.json --out NOVA_PASTA --project OTA --consent`. Preserva original e imagens verificadas, invalida timestamps por palavra após edição, mantém lacunas e histórico. OCR em fundo escuro/baixo contraste tenta CLAHE/inversão sem mudar coordenadas; escolha heurística com ambas as leituras registradas, não correção garantida.
+
+
+## Editor visual e apresentação compacta (0.3.5)
+Editor de fala abre análise e vídeo original, pesquisa segmentos, filtra intervalos suspeitos, corrige texto, salva e reabre rascunho JSON, exporta trecho WAV e gera novo documento/legendas. Não toca automaticamente o áudio; use o WAV em seu player. A origem e os horários permanecem preservados. O DOCX referencia capturas periódicas/finais consecutivas com PNG byte a byte idêntico e OCR igual, sem repetir figura. Não exclui eventos, arquivos, imagens anotadas ou mudanças localizadas. Markdown e JSON mantêm evidências integrais. Não confundir com deduplicação semântica.
