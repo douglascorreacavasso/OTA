@@ -12,4 +12,4 @@ jobs:
           python-version: '3.11'
       - run: pip install numpy opencv-python-headless
       - run: pip install -r requirements-visual-regression.txt 'networkx>=3.4,<4'
-      - run: python -m unittest tests.test_digital_events tests.test_ui_components tests.test_ui_tracking tests.test_action_observation tests.test_procedure_observation tests.test_video_evidence tests.test_scene_events tests.test_av_timeline tests.test_ui_relations tests.test_visual_regression tests.test_texture_reference tests.test_illumination_events tests.test_perceptual_graph -v
+      - run: python -m unittest tests.test_digital_events tests.test_ui_components tests.test_ui_tracking tests.test_action_observation tests.test_procedure_observation tests.test_video_evidence tests.test_scene_events tests.test_av_timeline tests.test_ui_relations tests.test_visual_regression tests.test_texture_reference tests.test_illumination_events tests.test_perceptual_graph tests.test_experience_store -v
