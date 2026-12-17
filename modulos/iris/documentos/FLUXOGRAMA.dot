@@ -1,0 +1,21 @@
+digraph IRIS {
+ graph [bgcolor="#090e1a",pad=.3,rankdir=TB,nodesep=.3,ranksep=.45,fontname="DejaVu Sans",labelloc=t,label="ÍRIS STUDIO  /  Fluxo de evidências",fontcolor="#e9edf8",fontsize=24];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,color="#536684",fillcolor="#151f33",fontcolor="#e9edf8",margin=".22,.13"];
+ edge [color="#65e9df",arrowsize=.75,fontcolor="#a1b0c7",fontname="DejaVu Sans",fontsize=10];
+ input [label="ENTRADA AUTORIZADA\nImagem · vídeo · câmera (planejada)"];
+ validate [label="Validação e normalização\nRGB · tamanho · coordenadas originais"];
+ router [label="ROTEADOR DE MOTORES\nPerfil · disponibilidade · limites CPU/GPU",fillcolor="#3b305e"];
+ cpu [label="N0 • OpenCV\nOtsu · GrabCut · CLAHE · fluxo",color="#65e9df"];
+ neural [label="SAM 2.1 / SAM 3.x\nSegmentação neural / conceito\nPENDENTE",color="#a78bfa"];
+ extra [label="Cutie · DINOv2 · PyMatting\nProfundidade OTA/VOTRA\nCANDIDATOS",color="#a78bfa"];
+ fuse [label="Contrato de regiões e evidências\nMáscaras · contornos · IDs · origem · tempo"];
+ focus [label="Atenção e refinamento\nContraste / morfologia (CPU)"];
+ mem [label="Memória visual / identidade\nPENDENTE"];
+ ui [label="ESTÚDIO ÍRIS\n25 bancadas · inspeção · comparação",fillcolor="#3b305e"];
+ qa [label="Validação e regressão\nIoU / Dice quando existe referência\nPTSA · CERBERUS"];
+ gate [shape=diamond,label="Critério\natendido?"];
+ retry [label="Revisar parâmetros / anotação\nPreservar versão anterior"];
+ export [label="Saída local\nPNG · JSON · SDK Python",color="#65e9df"];
+ integration [label="OTA · OCROTA · VOTRA · CIS\nCAIN · PLAYER · MRC · MNEMOS\nINTEGRAÇÕES PENDENTES",color="#a78bfa"];
+ input->validate->router;router->cpu;router->neural [style=dashed];router->extra [style=dashed];{rank=same;cpu;neural;extra};cpu->fuse;neural->fuse [style=dashed];extra->fuse [style=dashed];fuse->focus;fuse->mem [style=dashed];{rank=same;focus;mem};focus->ui;mem->ui [style=dashed];ui->qa->gate;gate->retry [label="não"];retry->router [constraint=false,style=dashed];gate->export [label="sim"];export->integration [style=dashed];
+}
