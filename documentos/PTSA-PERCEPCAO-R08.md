@@ -1,0 +1,2 @@
+# R08 — linha temporal audiovisual
+av_timeline.align cruza intervalos de eventos R07 com segmentos no contrato perception.transcript.v1, incluindo deslocamento de áudio declarado, múltiplas falas, ausência de sobreposição e indicação de truncamento. Não transcreve áudio por si só, não verifica sincronização nem atribui causalidade. 100 casos sintéticos, limites e intervalos de fronteira. O contrato é compartilhável com OCROTA R08; pipeline real entre repositórios, GUI e instalador pendentes. Rollback: reverter R08.
