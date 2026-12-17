@@ -15,7 +15,7 @@ from .pose3d import estimate_pose
 def process_frame(rgb, *, source, camera=None, depth=None, right=None,
                   baseline_m=None, doffs=0., near_score=None, depth_model=None,
                   semantic_model=None, roi=None, planes=False, gravity=None,
-                  tracker=None, timestamp=None):
+                  tracker=None, timestamp=None, material_model=None, material_threshold=.8, structure=False):
     """No sensors or downloads. Depth is aligned optical Z in meters if supplied."""
     rgb_check(rgb)
     if source not in ('photo', 'camera'):
@@ -33,7 +33,10 @@ def process_frame(rgb, *, source, camera=None, depth=None, right=None,
     quality=assess(rgb,depth) if depth is not None else None
     clean=quality['depth'] if quality is not None else None
     scene=analyze_frame(rgb,source=source,depth=clean,near_score=near_score,
-                        model=depth_model,roi=roi,camera=camera)
+                        model=depth_model,roi=roi,camera=camera,structure=structure)
+    if material_model is not None:
+        from vision_common.annotate import annotate
+        annotate(rgb,scene['regions'],material_model,material_threshold)
     graph=build_graph({**scene,'regions':scene['regions'][:128]})
     graph['omitted_regions']=max(0,len(scene['regions'])-128)
     result=dict(scene=scene,quality=quality,graph=graph,planes=None,semantic=None,
