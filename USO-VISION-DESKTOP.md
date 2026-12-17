@@ -28,3 +28,6 @@ Cada transcrição com segmentos exporta legendas.srt e legendas.vtt (sufixo -pa
 
 ## Editor visual e apresentação compacta (0.3.5)
 Editor de fala abre análise e vídeo original, pesquisa segmentos, filtra intervalos suspeitos, corrige texto, salva e reabre rascunho JSON, exporta trecho WAV e gera novo documento/legendas. Não toca automaticamente o áudio; use o WAV em seu player. A origem e os horários permanecem preservados. O DOCX referencia capturas periódicas/finais consecutivas com PNG byte a byte idêntico e OCR igual, sem repetir figura. Não exclui eventos, arquivos, imagens anotadas ou mudanças localizadas. Markdown e JSON mantêm evidências integrais. Não confundir com deduplicação semântica.
+
+## Rodada 21 — áudio e glossário (0.3.6 candidato)
+No editor, Ouvir trecho reproduz o WAV temporário verificado; Parar cancela a reprodução ou impede seu início após a decodificação. A interface não bloqueia durante a preparação. Requer dispositivo de saída e PortAudio (Linux: libportaudio2). Exportar WAV continua disponível. Glossário oferece sugestões manuais de grafia e permite importar um TXT UTF-8 de até 1000 termos, um por linha, por sessão; não muda a fala reconhecida automaticamente, nem treina o ASR. Testes simulam o dispositivo e verificam a biblioteca no executável; audição física ainda requer homologação.
