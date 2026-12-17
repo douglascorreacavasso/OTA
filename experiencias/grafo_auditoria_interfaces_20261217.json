@@ -1,0 +1,331 @@
+{
+  "schema": "mimicry-experience-graph/1",
+  "id": "auditoria-interfaces-20261217-ota",
+  "date": "2026-12-17",
+  "owner": "Douglas Corrêa Cavasso",
+  "role": "OTA",
+  "nodes": [
+    {
+      "id": "capturas-49994877755",
+      "type": "evidence",
+      "label": "Descritores de superfície em recorte de interface",
+      "status": "observed",
+      "source": "https://github.com/douglascorreacavasso/Marketron/tree/evidencias/telas-49994877755/documentos/capturas/rodada-visual/",
+      "tags": [
+        "ui",
+        "qa"
+      ],
+      "metrics": {
+        "pesquisador": {
+          "roi": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "native_size": [
+            256,
+            256
+          ],
+          "rgb_quantiles": [
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              22,
+              39,
+              64
+            ],
+            [
+              49,
+              130,
+              146
+            ]
+          ],
+          "edge_orientation_deg": 5.151992347609564,
+          "orientation_strength": 0.12669278817111818,
+          "gradient_xy": [
+            7.398177083333334,
+            6.259252450980392
+          ],
+          "mode": "reviewed_roi",
+          "physical_material": null,
+          "metric_depth": null
+        },
+        "criador": {
+          "roi": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "native_size": [
+            256,
+            256
+          ],
+          "rgb_quantiles": [
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              22,
+              39,
+              64
+            ],
+            [
+              33,
+              45,
+              74
+            ]
+          ],
+          "edge_orientation_deg": 2.0368331352057396,
+          "orientation_strength": 0.07002498918257326,
+          "gradient_xy": [
+            3.306234681372549,
+            2.9258884803921568
+          ],
+          "mode": "reviewed_roi",
+          "physical_material": null,
+          "metric_depth": null
+        },
+        "publicador": {
+          "roi": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "native_size": [
+            256,
+            256
+          ],
+          "rgb_quantiles": [
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              22,
+              39,
+              64
+            ],
+            [
+              22,
+              39,
+              64
+            ]
+          ],
+          "edge_orientation_deg": 176.4266188780276,
+          "orientation_strength": 0.07468966850806699,
+          "gradient_xy": [
+            3.2418351715686273,
+            2.8424019607843136
+          ],
+          "mode": "reviewed_roi",
+          "physical_material": null,
+          "metric_depth": null
+        },
+        "analista": {
+          "roi": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "native_size": [
+            256,
+            256
+          ],
+          "rgb_quantiles": [
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              22,
+              39,
+              64
+            ],
+            [
+              22,
+              39,
+              64
+            ]
+          ],
+          "edge_orientation_deg": 173.22287225787528,
+          "orientation_strength": 0.0695337763416597,
+          "gradient_xy": [
+            3.617172181372549,
+            3.2405024509803924
+          ],
+          "mode": "reviewed_roi",
+          "physical_material": null,
+          "metric_depth": null
+        },
+        "foton": {
+          "roi": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "native_size": [
+            256,
+            256
+          ],
+          "rgb_quantiles": [
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              10,
+              20,
+              40
+            ],
+            [
+              10,
+              20,
+              40
+            ]
+          ],
+          "edge_orientation_deg": 169.58724518851528,
+          "orientation_strength": 0.0973741992244004,
+          "gradient_xy": [
+            1.3930759803921569,
+            1.1441176470588235
+          ],
+          "mode": "reviewed_roi",
+          "physical_material": null,
+          "metric_depth": null
+        },
+        "marketron": {
+          "roi": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "native_size": [
+            256,
+            256
+          ],
+          "rgb_quantiles": [
+            [
+              7,
+              11,
+              33
+            ],
+            [
+              8,
+              12,
+              33
+            ],
+            [
+              8,
+              12,
+              33
+            ],
+            [
+              8,
+              12,
+              33
+            ],
+            [
+              33,
+              58.25,
+              109
+            ]
+          ],
+          "edge_orientation_deg": 5.509900486354866,
+          "orientation_strength": 0.07138180766582432,
+          "gradient_xy": [
+            4.5761795343137255,
+            4.325061274509804
+          ],
+          "mode": "reviewed_roi",
+          "physical_material": null,
+          "metric_depth": null
+        }
+      }
+    },
+    {
+      "id": "licao-interface",
+      "type": "lesson",
+      "label": "Descritores de superfície em recorte de interface",
+      "rule": "Usar recorte nativo confirmado de superfície de tela; gradientes são descritores visuais, não material físico ou profundidade.",
+      "status": "candidate_rule",
+      "tags": [
+        "ui",
+        "qa"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "capturas-49994877755",
+      "to": "licao-interface",
+      "relation": "supports"
+    }
+  ],
+  "training_status": "not_neural_training",
+  "gep_status": "not_imported",
+  "promotion": "candidate"
+}
