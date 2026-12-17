@@ -34,3 +34,6 @@ No editor, Ouvir trecho reproduz o WAV temporário verificado; Parar cancela a r
 
 ## Rodada 22 — interlocutores (0.3.7 candidato)
 Ferramenta Revisão por interlocutor: argumentos `VIDEO --prior ITEM --out NOVA_PASTA --rttm TURNOS.rttm --consent`. Gera DOCX, JSON e legendas separados, sem alterar a análise. O RTTM deve corresponder à mídia e à base de tempo. Rótulos anônimos, não identidade; mistura ou cobertura insuficiente fica INDEFINIDO. Motor opcional em ambiente Python separado: instale pyannote.audio 4.x e dependências conforme documentação oficial, prepare localmente Community-1 com autorização e use `--local-model PASTA` em vez de `--rttm`. Não incluso no instalador CPU; modelo e acurácia ainda não homologados. https://huggingface.co/pyannote/speaker-diarization-community-1
+
+## Rodada 23 — estruturas visuais (0.3.8 candidato)
+Mineração classifica recortes como candidatos a tabela com grade completa, gráfico de barras ou diagrama com nós retangulares; casos incertos ficam unknown. JSON registra geometria em pixels e texto OCR. DOCX inclui tabela editável e avisos de revisão. Sem inferência de valores, escalas, relações ou significado; não reconhece todos os gráficos, diagramas ou infográficos. Originais e checkpoints preservados. Homologação em corpus real pendente.
