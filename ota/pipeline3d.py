@@ -15,7 +15,7 @@ from .pose3d import estimate_pose
 def process_frame(rgb, *, source, camera=None, depth=None, right=None,
                   baseline_m=None, doffs=0., near_score=None, depth_model=None,
                   semantic_model=None, roi=None, planes=False, gravity=None,
-                  tracker=None, timestamp=None):
+                  tracker=None, timestamp=None, neural_quality=False):
     """No sensors or downloads. Depth is aligned optical Z in meters if supplied."""
     rgb_check(rgb)
     if source not in ('photo', 'camera'):
@@ -31,6 +31,9 @@ def process_frame(rgb, *, source, camera=None, depth=None, right=None,
     elif baseline_m is not None:
         raise ValueError('Baseline requires stereo pair')
     quality=assess(rgb,depth) if depth is not None else None
+    if neural_quality and quality is not None:
+        from .qualidade_neural import advise
+        quality['neural_advisory']=advise(rgb,depth,quality['usable'])
     clean=quality['depth'] if quality is not None else None
     scene=analyze_frame(rgb,source=source,depth=clean,near_score=near_score,
                         model=depth_model,roi=roi,camera=camera)
@@ -91,12 +94,20 @@ def export_frame(rgb, result, folder):
             raise OSError('Cannot save '+name)
     image('grafo',render_graph(rgb,result['graph']))
     q=result['quality']; sem=result['semantic']
-    if q is not None: image('qualidade',render(rgb,q))
+    if q is not None:
+        image('qualidade',render(rgb,q))
+        advisory=q.get('neural_advisory')
+        if advisory and advisory['status']=='experimental_synthetic':
+            overlay_advisory=rgb.copy()
+            overlay_advisory[advisory['suspect']]=[214,96,255]
+            image('qualidade_neural_experimental',overlay_advisory)
     if result['planes'] is not None: save_planes(rgb,*result['planes'],folder)
     if sem is not None: image('semantica',overlay(rgb,sem))
     summary=dict(stages=result['stages'],mode=result['scene']['mode'],vertices=vertices,
                  graph=result['graph'],tracks=result['tracks'],
                  quality={k:q[k] for k in ('counts','valid_fraction','usable_fraction')} if q is not None else None,
                  semantic={k:v for k,v in sem.items() if k!='labels'} if sem is not None else None)
+    if q is not None and 'neural_advisory' in q:
+        summary['quality']['neural_advisory']={k:v for k,v in q['neural_advisory'].items() if k!='suspect'}
     (folder/'pipeline.json').write_text(json.dumps(summary,indent=2,allow_nan=False),encoding='utf-8')
     return summary

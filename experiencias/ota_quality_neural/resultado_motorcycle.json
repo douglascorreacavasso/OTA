@@ -1,0 +1,37 @@
+{
+  "dataset": "Middlebury Motorcycle via scikit-image",
+  "scene_count": 1,
+  "n": 248094,
+  "bad_pixels": 10636,
+  "neural": {
+    "tp": 484,
+    "fp": 1158,
+    "fn": 10152,
+    "tn": 236300,
+    "precision": 0.29476248477466505,
+    "recall": 0.04550582925911997,
+    "f1": 0.07884020198729434,
+    "flag_fraction": 0.006618459132425613
+  },
+  "residual_5": {
+    "tp": 290,
+    "fp": 343,
+    "fn": 10346,
+    "tn": 237115,
+    "precision": 0.45813586097946285,
+    "recall": 0.027265889432117336,
+    "f1": 0.05146863075694383,
+    "flag_fraction": 0.002551452272122663
+  },
+  "local_spread_11": {
+    "tp": 0,
+    "fp": 71,
+    "fn": 10636,
+    "tn": 237387,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "flag_fraction": 0.00028618185042766047
+  },
+  "frozen": true
+}

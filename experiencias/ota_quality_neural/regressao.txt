@@ -1,0 +1,62 @@
+....                                                                     [100%]
+=============================== warnings summary ===============================
+../../../../..anyio/pytest_plugin.py:14
+  anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 1 warning in 0.96s
+Real stereo: 66508 vertices; reprojection max 0.000015 px; depth MAE 0.045 m
+Scene fractions: {0: 0.5295, 1: 0.2366, 2: 0.2339}
+Analytic projection, invalids, ROI, relative/metric isolation and stale PLY: PASS
+PASS test_cena3d
+{"left": {"sampled_valid": 66508, "frame_voxels": 10094, "map_voxels": 10094, "frames": 1}, "right": {"sampled_valid": 65862, "frame_voxels": 10068, "map_voxels": 11380, "frames": 2}, "shared_voxels": 8782, "total_voxels": 11380}
+Known pose, duplicate ID, invalid rotation, atomic capacity and static mask: PASS
+PASS test_fusao3d
+{"nodes": 4, "edges": 17, "relations": {"above_in_image": 3, "centers_far": 5, "centers_near": 1, "left_in_image": 3, "nearer_to_camera": 2, "projected_boxes_overlap": 3}}
+Controlled spatial relations, ambiguous depth, sparse depth, relative mode, capacity and source: PASS
+PASS test_grafo3d
+{"first_voxels": 10094, "total_voxels": 11380, "shared_voxels": 8782, "nearby_voxels": 62, "checkpoint_bytes": 342461, "exact_restart": true}
+Restart, duplicate, map identity, corrupt support, empty state and radius query: PASS
+PASS test_memoria3d
+{"regions": [{"kind": "farther_surface", "bbox_px": [340, 200, 80, 60], "area_px": 4800, "median_delta_m": 0.34999990463256836}, {"kind": "nearer_surface", "bbox_px": [240, 100, 80, 70], "area_px": 4307, "median_delta_m": -0.25}], "counts": {"unknown": 115434, "stable": 245959, "nearer": 4307, "farther": 4800}, "comparable_fraction": 0.6885236167341431, "injected_nearer": 4339, "injected_farther": 4800}
+PASS: identity, injected changes, noise, missing data, small regions, mask and alignment guard
+PASS test_mudancas3d
+PASS: real stereo report, 7 embedded images, unknown mode, escaping, no overwrite
+Report bytes: 4598733
+PASS test_painel3d
+Metric: 66012 vertices; 3 planes; 17 edges; 9983 map voxels; {'free_evidence': 2483, 'surface_evidence': 460}
+Relative mode, rejected inputs, metric guard and stale export guard: PASS
+PASS test_pipeline3d
+Real plane 1: 68472 pixels; heldout 0.260; reference median residual 0.0171 m
+Real plane 2: 57322 pixels; heldout 0.286; reference median residual 0.0024 m
+Real plane 3: 24653 pixels; heldout 0.179; reference median residual 0.0190 m
+Analytic vertical_candidate: IoU 1.0000
+Analytic horizontal_candidate: IoU 1.0000
+Invalid depth and empty scene: PASS
+PASS test_planos3d
+Real stereo: 580 431 heldout 0.9655172413793104 translation error m 0.0007423785324074495 rotation error deg 0.011229207259606433
+Blank image, missing depth, unrelated real photograph, identity pose: PASS
+PASS test_pose3d
+{"invalid": 104816, "low_texture": 129062, "depth_edge": 1883, "highlight": 847, "disagreement": 0, "valid_fraction": 0.7170958164642375, "usable_fraction": 0.7120134952766531, "reference_pixels": 249620, "retained_reference_pixels": 248094, "mae_before_m": 0.04459814354777336, "mae_after_m": 0.04304303973913193}
+Controlled quality flags, independent disagreement, and missing data: PASS
+PASS test_qualidade3d
+Real photo, synthetic shift: 16 consecutive associations; median horizontal velocity error 0.000 px/s
+Controlled crossing, occlusion, expiry, metric isolation and timestamps: PASS
+PASS test_rastreio3d
+Injected-label geometry, unknown labels, low confidence, tiny regions and missing depth: PASS
+Fixture unknown fraction: 0.060002699055330636
+Semantic neural model: NOT RUN
+PASS test_semantica3d
+Stereo real: coverage=0.727, disparity MAE=0.926 px, depth MAE=0.045 m
+astronaut: ROI foreground fraction=0.350; no metric depth
+coffee: ROI foreground fraction=0.348; no metric depth
+Monocular model: NOT RUN
+PASS test_visao3d
+Plane, unknown behind surface, conflict, duplicate and invalid depth: PASS
+{"before": [265539, 20618, 1843, 0], "after": [262614, 23459, 1915, 12]}
+PASS test_volume3d
+14/14 suites run(out) concluídas.
