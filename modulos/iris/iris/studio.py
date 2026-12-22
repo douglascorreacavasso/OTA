@@ -54,7 +54,19 @@ def run(data):
                 frames.append(f)
             return {'frames':frames,'ms':round((time.perf_counter()-t)*1000,1),'notes':'Recuperação candidata por aparência, escala fixa; não confirma identidade.' if recovery else 'Prévia limitada aos primeiros quadros; fluxo óptico experimental, sem reidentificação.'}
     t=time.perf_counter(); a=image_decode(data['image']) if data.get('image') else demo(); op=data.get('op','auto'); h,w=a.shape[:2]; min_area=int(data.get('min_area',64)); rs=[]; notes=''; extra={}
-    if op in ('box','compare'):
+    if op=='qualidade_experimental':
+        import os
+        from .qualidade import avisar
+        arquivo=os.environ.get('IRIS_QUALIDADE_MODELO')
+        if not arquivo or not Path(arquivo).is_absolute(): raise ValueError('Qualidade experimental desabilitada.')
+        box=data.get('box')
+        if not box: raise ValueError('Informe a caixa XYXY do objeto.')
+        if min(a.shape[:2])<8 or h*w>500_000: raise ValueError('Limite laboratorial de 500.000 pixels.')
+        pos,neg=data.get('positive',[]),data.get('negative',[])
+        rs=[grabcut(a,box,pos,neg)]
+        extra['quality']=avisar(a,box,rs[0],json.loads(Path(arquivo).read_text(encoding='utf-8')),pos,neg)
+        out=overlay(a,rs);notes='Piloto de revisão. Sem alteração da segmentação nativa.'
+    elif op in ('box','compare'):
         box=data.get('box') or [int(w*.05),int(h*.1),int(w*.46),int(h*.78)]
         rs=segment(a,data.get('engine','opencv') if op=='box' else 'opencv',box=box,positive=data.get('positive',[]),negative=data.get('negative',[])); out=overlay(a,rs); notes=rs[0].engine+': seleção por caixa e sementes.'
         if op=='compare': extra['secondary']=png(overlay(a,automatic(a,min_area))); notes+=' Comparação: componentes Otsu à direita.'

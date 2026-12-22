@@ -1,0 +1,73 @@
+{
+  "natureza": "formas sintéticas próprias; caixas boas, deslocadas e distrações fotométricas; sem pessoas",
+  "grupos": {
+    "treino": [
+      "caneca",
+      "livro",
+      "vaso"
+    ],
+    "calibracao": [
+      "prato"
+    ],
+    "teste": [
+      "garrafa",
+      "estojo",
+      "caixa"
+    ]
+  },
+  "contagens": {
+    "treino": 45,
+    "calibracao": 15,
+    "teste": 45
+  },
+  "iou_medio_mascara_nativa": 0.7438750715445526,
+  "iou_alarme": 0.75,
+  "limiar_estabilidade": 0.0,
+  "limiar_aprendido": 0.9702470292344085,
+  "sem_alarme_nativo": {
+    "tp": 0,
+    "fp": 0,
+    "tn": 35,
+    "fn": 10,
+    "recall": 0.0,
+    "precisao": 0.0,
+    "f1": 0.0,
+    "acuracia_balanceada": 0.5
+  },
+  "baseline_estabilidade": {
+    "tp": 10,
+    "fp": 35,
+    "tn": 0,
+    "fn": 0,
+    "recall": 1.0,
+    "precisao": 0.2222222222222222,
+    "f1": 0.36363636363636365,
+    "acuracia_balanceada": 0.5
+  },
+  "baseline_melhor_sinal_unico": {
+    "tp": 9,
+    "fp": 0,
+    "tn": 35,
+    "fn": 1,
+    "recall": 0.9,
+    "precisao": 1.0,
+    "f1": 0.9473684210526315,
+    "acuracia_balanceada": 0.95
+  },
+  "sinal_unico": {
+    "nome": "suporte_borda",
+    "direcao": -1.0,
+    "limiar": -0.23076923076923078
+  },
+  "aprendido": {
+    "tp": 9,
+    "fp": 0,
+    "tn": 35,
+    "fn": 1,
+    "recall": 0.9,
+    "precisao": 1.0,
+    "f1": 0.9473684210526315,
+    "acuracia_balanceada": 0.95
+  },
+  "limitacao": "Revisa a qualidade, não altera máscara; IoU usa referência conhecida só na bancada. Não é probabilidade calibrada."
+}
