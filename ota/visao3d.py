@@ -2,7 +2,10 @@
 import argparse
 import json
 from pathlib import Path
-import cv2
+try:
+    import cv2
+except ImportError:
+    cv2 = None
 import numpy as np
 
 
@@ -59,14 +62,21 @@ def subject_mask(rgb, roi):
     H,W = rgb.shape[:2]
     if x < 0 or y < 0 or w < 2 or h < 2 or x+w > W or y+h > H or (x==0 and y==0 and w==W and h==H):
         raise ValueError('ROI must be inside image and leave background outside')
+    if cv2 is None: raise RuntimeError("OpenCV unavailable; use explicit synthetic CPU review")
     mask = np.zeros((H,W), np.uint8)
     cv2.grabCut(rgb, mask, (x,y,w,h), np.zeros((1,65),np.float64), np.zeros((1,65),np.float64), 5, cv2.GC_INIT_WITH_RECT)
     return (mask==cv2.GC_FGD)|(mask==cv2.GC_PR_FGD)
 
 
-def analyze(rgb, near_score=None, metric_depth=None, roi=None, focal_px=None):
+def analyze(rgb, near_score=None, metric_depth=None, roi=None, focal_px=None, *, motriz_contour=False, synthetic=False):
     """Near/middle/far = relative layers; ROI can override foreground mask."""
     rgb_check(rgb)
+    if motriz_contour:
+        if synthetic is not True or roi is None or any(v is not None for v in (near_score, metric_depth, focal_px)):
+            raise ValueError("CPU contour: explicit synthetic ROI only, without depth")
+        from .contour_cpu import analyze_cpu
+        return analyze_cpu(rgb, roi)
+    if cv2 is None: raise RuntimeError("OpenCV unavailable; explicit synthetic CPU review is optional")
     shape = rgb.shape[:2]
     if metric_depth is not None:
         metric_depth = np.asarray(metric_depth, dtype=np.float32)
@@ -107,6 +117,19 @@ def analyze(rgb, near_score=None, metric_depth=None, roi=None, focal_px=None):
 
 def save_result(rgb, result, folder):
     folder=Path(folder); folder.mkdir(parents=True,exist_ok=True)
+    if result.get('mode') == 'roi_only_motriz_cpu':
+        from PIL import Image, ImageDraw
+        fg=result['foreground']; overlay=rgb.copy()
+        overlay[fg]=(rgb[fg].astype(float)*.55+np.array([255,165,30])*.45).astype(np.uint8)
+        im=Image.fromarray(overlay); draw=ImageDraw.Draw(im)
+        for r in result['regions']:
+            x,y,w,h=r['bbox_px']; draw.rectangle((x,y,x+w-1,y+h-1),outline=(255,230,40))
+        Image.fromarray(rgb).save(folder/'antes.png')
+        Image.fromarray(np.full_like(rgb,35)).save(folder/'camadas.png')
+        im.save(folder/'depois.png')
+        Image.fromarray(fg.astype(np.uint8)*255).save(folder/'figura.png')
+        (folder/'resultado.json').write_text(json.dumps({k:v for k,v in result.items() if k not in ('layers','foreground')},indent=2),encoding='utf-8')
+        return
     palette=np.array([[35,35,35],[54,92,190],[45,190,180],[245,120,40]],np.uint8)
     layer_image=palette[result['layers']]
     overlay=rgb.copy(); fg=result['foreground']
@@ -123,7 +146,9 @@ def main():
     from PIL import Image, ImageOps
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('image'); p.add_argument('--out',default='resultado_3d'); p.add_argument('--right'); p.add_argument('--focal-px',type=float); p.add_argument('--baseline-m',type=float); p.add_argument('--doffs',type=float,default=0); p.add_argument('--disparities',type=int,default=96); p.add_argument('--roi',type=int,nargs=4); p.add_argument('--roi-only',action='store_true'); p.add_argument('--download-model',action='store_true'); p.add_argument('--model',default='depth-anything/Depth-Anything-V2-Small-hf')
+    p.add_argument('--motriz-contour',action='store_true'); p.add_argument('--synthetic',action='store_true')
     a=p.parse_args()
+    if a.motriz_contour and (not a.synthetic or not a.roi_only or a.right or a.download_model or a.focal_px is not None or a.baseline_m is not None): p.error('CPU contour requires --synthetic --roi-only and no stereo/model options')
     def read(path):
         with Image.open(path) as im: return np.array(ImageOps.exif_transpose(im).convert('RGB'))
     rgb=read(a.image)
@@ -133,7 +158,7 @@ def main():
         result=analyze(rgb,metric_depth=z,roi=a.roi,focal_px=a.focal_px)
     elif a.roi_only:
         if a.roi is None: p.error('--roi-only requires --roi x y w h')
-        result=analyze(rgb,roi=a.roi)
+        result=analyze(rgb,roi=a.roi,motriz_contour=a.motriz_contour,synthetic=a.synthetic)
     else:
         try: score=MonocularDepth(a.model,a.download_model).predict(rgb)
         except (ImportError,OSError) as exc: p.exit(2,f'Model unavailable: {exc}\nUse --download-model or --roi-only with ROI; no fake depth.\n')

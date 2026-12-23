@@ -1,0 +1,225 @@
+{
+  "rows": [
+    {
+      "family": 0,
+      "index": 0,
+      "split": "calibration",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 620,
+      "cpu_area": 620
+    },
+    {
+      "family": 0,
+      "index": 1,
+      "split": "calibration",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 620,
+      "cpu_area": 620
+    },
+    {
+      "family": 0,
+      "index": 2,
+      "split": "holdout",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 620,
+      "cpu_area": 620
+    },
+    {
+      "family": 0,
+      "index": 3,
+      "split": "holdout",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 620,
+      "cpu_area": 620
+    },
+    {
+      "family": 0,
+      "index": 4,
+      "split": "holdout",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 620,
+      "cpu_area": 620
+    },
+    {
+      "family": 0,
+      "index": 5,
+      "split": "holdout",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 620,
+      "cpu_area": 620
+    },
+    {
+      "family": 1,
+      "index": 0,
+      "split": "calibration",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 1137,
+      "cpu_area": 1137
+    },
+    {
+      "family": 1,
+      "index": 1,
+      "split": "calibration",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 1137,
+      "cpu_area": 1137
+    },
+    {
+      "family": 1,
+      "index": 2,
+      "split": "holdout",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 1137,
+      "cpu_area": 1137
+    },
+    {
+      "family": 1,
+      "index": 3,
+      "split": "holdout",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 1137,
+      "cpu_area": 1137
+    },
+    {
+      "family": 1,
+      "index": 4,
+      "split": "holdout",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 1137,
+      "cpu_area": 1137
+    },
+    {
+      "family": 1,
+      "index": 5,
+      "split": "holdout",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 1137,
+      "cpu_area": 1137
+    },
+    {
+      "family": 2,
+      "index": 0,
+      "split": "calibration",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 1400,
+      "cpu_area": 1400
+    },
+    {
+      "family": 2,
+      "index": 1,
+      "split": "calibration",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 1400,
+      "cpu_area": 1400
+    },
+    {
+      "family": 2,
+      "index": 2,
+      "split": "holdout",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 1400,
+      "cpu_area": 1400
+    },
+    {
+      "family": 2,
+      "index": 3,
+      "split": "holdout",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 1400,
+      "cpu_area": 1400
+    },
+    {
+      "family": 2,
+      "index": 4,
+      "split": "holdout",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 1400,
+      "cpu_area": 1400
+    },
+    {
+      "family": 2,
+      "index": 5,
+      "split": "holdout",
+      "baseline_iou": 1.0,
+      "cpu_iou": 1.0,
+      "state": "candidate",
+      "default_equal": true,
+      "truth_area": 1400,
+      "cpu_area": 1400
+    }
+  ],
+  "holdout": {
+    "baseline_mean": 1.0,
+    "cpu_mean": 1.0,
+    "cpu_iou_ge_098": 12
+  },
+  "guards": {
+    "origin": "CPU contour: explicit synthetic ROI only, without depth",
+    "depth": "CPU contour: explicit synthetic ROI only, without depth",
+    "uniform": "contrast_insufficient",
+    "low_contrast": "contrast_insufficient",
+    "clipped_roi": "outside_roi_or_clipped",
+    "corner_topology": "abster_topologia",
+    "two_subjects": "multiple_subjects"
+  },
+  "default_roi_parity": 18,
+  "default_depth_regressions": 3,
+  "cli_no_cv2_baseline_exit": 1,
+  "cli_no_cv2_candidate_exit": 0,
+  "cli_api_parity": true,
+  "holdout_without_cv2": 12,
+  "scope": "only generated 2D shapes",
+  "original_sha256": "26fae234f21c0bacde6a7fd7b15380329a73c7d5fd6a1614fb597d1c28eaa41b",
+  "motor_sha256": "b9afb925be6a88b1539d6beb9eb81a204ecbb91e5fd39f7212ee36ed1692661e"
+}
