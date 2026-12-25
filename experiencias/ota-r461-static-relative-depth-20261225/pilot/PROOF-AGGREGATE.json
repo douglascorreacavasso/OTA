@@ -1,0 +1,70 @@
+{
+  "gates": {
+    "real_model": true,
+    "cpu": true,
+    "forward_2": true,
+    "quality": true,
+    "negative": true,
+    "offline": true,
+    "exact_pins": true
+  },
+  "passed": true,
+  "source_blob": "d11ef5f48809f786858db5e317e92ba3dec92a1b",
+  "source_sha": "26fae234f21c0bacde6a7fd7b15380329a73c7d5fd6a1614fb597d1c28eaa41b",
+  "model_revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+  "model_files": {
+    "model.safetensors": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70",
+    "config.json": "c56698d3643dde1f83ea2212759e6b31a22b8f827246a36dd007ee8a22b3ff75",
+    "preprocessor_config.json": "d41175c0d889477ca8fc67191e540faef14baf6275157b3fdecf78469e6bbf84"
+  },
+  "prereg_sha": "fddcb9510233dd58949cfd10b36e131d9d6fb6870db8f7f382b3651ee00b2784",
+  "model_load_s": 3.2065061000175774,
+  "forwards": 2,
+  "records": [
+    {
+      "id": "cylinder",
+      "fixture_sha": "2180fca903c19c63d9cdcda2835850a7a2b8eaa1b13e2290ff7612029972c92c",
+      "result_sha": "87d14c1f7bb8eb2d545834fbf38aa88bd73b4aec298dad59a3b01d186e73882c",
+      "shape": [
+        240,
+        320
+      ],
+      "finite": true,
+      "dtype": "float32",
+      "nonconstant": true,
+      "order": true,
+      "quality": true,
+      "elapsed_s": 0.5525681999279186
+    },
+    {
+      "id": "books",
+      "fixture_sha": "f6689c0ea70880d1bff84ad795fc8d9c92b39f32a1dadd856d753d8cd7931171",
+      "result_sha": "4b04fb2e9eca455a5237709274d20cea3d040706a217ea40b719f4febf3a8e53",
+      "shape": [
+        240,
+        320
+      ],
+      "finite": true,
+      "dtype": "float32",
+      "nonconstant": true,
+      "order": true,
+      "quality": true,
+      "elapsed_s": 0.4794781000819057
+    }
+  ],
+  "negative": {
+    "float": true,
+    "gray": true,
+    "tiny": true
+  },
+  "offline_attempts": [],
+  "runtime": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.49.0",
+    "cv2": "4.13.0"
+  },
+  "stable_changed": false,
+  "training": false,
+  "downloaded": false,
+  "metric_depth": false
+}
